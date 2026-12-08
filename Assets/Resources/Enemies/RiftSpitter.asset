@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67dac6e34bd940a69a00000000000003, type: 3}
+  m_Name: RiftSpitter
+  m_EditorClassIdentifier:
+  displayName: Лавовый метатель
+  maxHealth: 78
+  xp: 64
+  speed: 3
+  detectionRange: 9.5
+  attackRange: 7.4
+  attackWindup: 0.4
+  attackCooldown: 1.08
+  damage: 16
+  projectileSpeed: 10.8
+  projectileRadius: 0.18
+  size: {x: 0.86, y: 1.38}
+  color: {r: 0.9, g: 0.66, b: 0.85, a: 1}
+  appearance: {fileID: 21300000, guid: bfe4c39f17714dc5a1db1de880a967eb, type: 3}

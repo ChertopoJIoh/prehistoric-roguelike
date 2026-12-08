@@ -14,12 +14,12 @@ namespace PrehistoricRoguelike.Combat
         }
 
         /// <summary>Урон оружия с учетом атрибутов персонажа.</summary>
-        public static int Compute(WeaponData weapon, IAttributeSource attributes)
+        public static int Compute(WeaponData weapon, IAttributeSource attributes, float damageMultiplier = 1f)
         {
             int primary = attributes.Get(weapon.primaryAttribute);
             int secondary = weapon.hasSecondaryAttribute ? attributes.Get(weapon.secondaryAttribute) : 0;
             float secondaryScaling = weapon.hasSecondaryAttribute ? weapon.secondaryScaling : 0f;
-            return Compute(weapon.baseDamage, weapon.primaryScaling, primary, secondaryScaling, secondary);
+            return Compute(weapon.baseDamage * damageMultiplier, weapon.primaryScaling, primary, secondaryScaling, secondary);
         }
     }
 }

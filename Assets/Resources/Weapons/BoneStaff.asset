@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: BoneStaff
   m_EditorClassIdentifier: 
   displayName: Костяной посох
-  description: Магическое оружие.
+  description: Лёгкие костяные заряды и огненный шар.
   sortOrder: 2
   baseDamage: 7
   primaryAttribute: 2
@@ -25,6 +25,9 @@ MonoBehaviour:
   hitboxSize: {x: 1.4, y: 1.4}
   hitboxOffset: 1
   knockback: 2
+  attackProjectileSpeed: 12
+  attackProjectileRange: 7
+  attackProjectileRadius: 0.13
   abilityName: Огненный шар
   abilityCooldown: 3
   ability: 3
@@ -38,3 +41,7 @@ MonoBehaviour:
   projectileRange: 11
   color: {r: 0.9, g: 0.9, b: 0.85, a: 1}
   appearance: {fileID: 21300000, guid: cee1be8a160c41f9acd23b24cc2a432f, type: 3}
+  hunterAbility: 23
+  hunterAbilityName: Падающие угли
+  shamanAbility: 13
+  shamanAbilityName: Морозная печать

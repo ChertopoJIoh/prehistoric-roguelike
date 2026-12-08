@@ -31,5 +31,15 @@ namespace PrehistoricRoguelike.Level
         [Min(1)] public int mushroomHealing = 25;
         /// <summary>Цвет тайлов стен и пола.</summary>
         public Color wallColor;
+        /// <summary>Полные скины Собирателя, Охотника и Воина-шамана для локации.</summary>
+        public Sprite[] playerSkins;
+        /// <summary>Цвет эпохи для тайлов и интерфейса.</summary>
+        public Color accent = new Color(0.88f, 0.68f, 0.38f);
+        /// <summary>Восстановление здоровья при входе в новую эпоху.</summary>
+        [Min(0)] public int arrivalHealing = 35;
+        /// <summary>Урон от напольных шипов.</summary>
+        [Min(1)] public int spikeDamage = 13;
+        /// <summary>Урон от активного парового выброса.</summary>
+        [Min(1)] public int steamDamage = 17;
     }
 }

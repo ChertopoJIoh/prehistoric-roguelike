@@ -6,6 +6,26 @@ namespace PrehistoricRoguelike.Weapons
         None,
         StunArea,
         PiercingDash,
-        Fireball
+        Fireball,
+        Volley,
+        GroundWave,
+        SeismicRing,
+        LightningZone,
+        LightningSweep,
+        Thunderstorm,
+        WindCutter,
+        DashVolley,
+        FanBurst,
+        FrostBlast,
+        Meteor,
+        ShieldBash,
+        Aftershock,
+        Fissure,
+        Crosscut,
+        BackstepVolley,
+        RapidShot,
+        RuneWard,
+        BurstingOrb,
+        CometTrail
     }
 }

@@ -97,6 +97,9 @@ namespace PrehistoricRoguelike.Core
         /// <summary>Включает неуязвимость до вызова <see cref="PopInvulnerable"/>.</summary>
         public void PushInvulnerable() => invulnerableLocks++;
 
+        /// <summary>Даёт временную неуязвимость, не сокращая уже действующую защиту.</summary>
+        public void GrantInvulnerability(float seconds) => invulnerableTimer = Mathf.Max(invulnerableTimer, seconds);
+
         /// <summary>Снимает неуязвимость, включенную <see cref="PushInvulnerable"/>.</summary>
         public void PopInvulnerable() => invulnerableLocks = Mathf.Max(0, invulnerableLocks - 1);
 

@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67dac6e34bd940a69a00000000000001, type: 3}
+  m_Name: BronzeAge
+  m_EditorClassIdentifier:
+  displayName: Бронзовый век
+  startRoom: {fileID: 4900000, guid: f7539c18cb1f4d529301ff1d5c741edb, type: 3}
+  combatRooms: 
+  - {fileID: 4900000, guid: 9ecdd6d5357741aa9a009766aff01138, type: 3}
+  - {fileID: 4900000, guid: 694f3128970e419c83a9633c310f6f53, type: 3}
+  - {fileID: 4900000, guid: 13d4ecca3e044a18ba6fa70e787939c0, type: 3}
+  - {fileID: 4900000, guid: 16154b119c254422b53c1f9a5421e3b7, type: 3}
+  - {fileID: 4900000, guid: 6ffa74e63c6b4cf4b120503f0e820f0b, type: 3}
+  bossRoom: {fileID: 4900000, guid: b2b5cb2430a24f169652a26d7c31bc4a, type: 3}
+  enemies: 
+  - {fileID: 11400000, guid: 27b344c91ad9475c9f92b3874d822553, type: 2}
+  - {fileID: 11400000, guid: 023a1c3dbc644901919181af674de3b6, type: 2}
+  - {fileID: 11400000, guid: afaccd8132ab4def97eecd42f183d343, type: 2}
+  boss: {fileID: 11400000, guid: bbb5d1748d8f4b219b1b45eb73ee3521, type: 2}
+  combatRoomCount: 4
+  enemyHealthStep: 0.1
+  enemyDamageStep: 0.06
+  enemyXpStep: 0.28
+  mushroomHealing: 35
+  wallColor: {r: 0.64, g: 0.38, b: 0.28, a: 1}
+  accent: {r: 1, g: 0.66, b: 0.37, a: 1}
+  arrivalHealing: 45
+  spikeDamage: 14
+  steamDamage: 17
+  playerSkins:
+  - {fileID: 21300000, guid: 3b95962eb0d04a7b85b7d7cda70e1dea, type: 3}
+  - {fileID: 21300000, guid: b661aa859ad742e680f1d0b33eae0550, type: 3}
+  - {fileID: 21300000, guid: dd2c69bf0ae94e60b0a203fca10431a4, type: 3}

@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: faccbfe22aeb46045b3d46aa12849d0c, type: 3}
+  m_Name: StoneMaul
+  m_EditorClassIdentifier:
+  displayName: Каменная кувалда
+  description: Медленный широкий удар с сильным отбрасыванием.
+  sortOrder: 9
+  unlockEra: 1
+  baseDamage: 20
+  primaryAttribute: 0
+  primaryScaling: 0.13
+  hasSecondaryAttribute: 0
+  attackCooldown: 0.78
+  hitboxSize: {x: 2.4, y: 1.25}
+  hitboxOffset: 1.3
+  knockback: 8
+  attackProjectileSpeed: 0
+  attackProjectileRange: 1
+  attackProjectileRadius: 0.13
+  attackProjectileAppearance: {fileID: 0}
+  abilityName: Двойная дрожь
+  abilityCooldown: 6.4
+  ability: 16
+  abilityDamage: 26
+  intelligenceScaling: 0.11
+  abilityArea: {x: 4.8, y: 2.4}
+  stunDuration: 1.3
+  dashDistance: 3.65
+  projectileSpeed: 12
+  projectileRadius: 0.18
+  projectileRange: 9
+  abilityProjectileAppearance: {fileID: 0}
+  color: {r: 1, g: 0.7, b: 0.46, a: 1}
+  appearance: {fileID: 21300000, guid: c9b9612d113e4c369fa0d6036cdee687, type: 3}
+  hunterAbility: 17
+  hunterAbilityName: Каменная трещина
+  shamanAbility: 1
+  shamanAbilityName: Глушащая кувалда

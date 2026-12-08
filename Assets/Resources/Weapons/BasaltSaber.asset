@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: faccbfe22aeb46045b3d46aa12849d0c, type: 3}
+  m_Name: BasaltSaber
+  m_EditorClassIdentifier:
+  displayName: Базальтовая сабля
+  description: Оружие для поздних локаций.
+  sortOrder: 16
+  unlockEra: 4
+  baseDamage: 22
+  primaryAttribute: 1
+  primaryScaling: 0.14
+  hasSecondaryAttribute: 1
+  secondaryAttribute: 0
+  secondaryScaling: 0.035
+  attackCooldown: 0.3
+  hitboxSize: {x: 2.22, y: 0.8}
+  hitboxOffset: 1.34
+  knockback: 4
+  attackProjectileSpeed: 0
+  attackProjectileRange: 1
+  attackProjectileRadius: 0.14
+  attackProjectileAppearance: {fileID: 0}
+  abilityName: Серия осколков
+  abilityCooldown: 3.9
+  ability: 20
+  abilityDamage: 37
+  intelligenceScaling: 0.12
+  abilityArea: {x: 5.3, y: 2.65}
+  stunDuration: 1.45
+  dashDistance: 4.5
+  projectileSpeed: 16
+  projectileRadius: 0.22
+  projectileRange: 13
+  abilityProjectileAppearance: {fileID: 0}
+  color: {r: 0.96, g: 0.72, b: 0.74, a: 1}
+  appearance: {fileID: 21300000, guid: da185b10b4b5478bb66a507650d04333, type: 3}
+  hunterAbility: 19
+  hunterAbilityName: Отход с осколками
+  shamanAbility: 2
+  shamanAbilityName: Базальтовый прорыв

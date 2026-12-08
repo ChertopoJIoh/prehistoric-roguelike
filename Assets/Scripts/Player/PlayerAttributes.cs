@@ -74,6 +74,15 @@ namespace PrehistoricRoguelike.Player
             return true;
         }
 
+        internal bool TrySpendUpgradePoint()
+        {
+            if (health.IsDead || !progression.TrySpendUpgradePoint())
+                return false;
+
+            Changed?.Invoke();
+            return true;
+        }
+
         private void ApplyDerivedStats()
         {
             int newMax = controller.Stats.maxHealth + HealthPerStrength * Get(AttributeType.Strength);

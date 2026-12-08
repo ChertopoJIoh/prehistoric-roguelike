@@ -35,6 +35,19 @@ namespace PrehistoricRoguelike.Tests
         }
 
         [Test]
+        public void EquipmentAndAttributesShareTheSamePointBudget()
+        {
+            var progress = new LevelProgression();
+            progress.AddXp(125);
+
+            Assert.That(progress.TrySpendPoint(AttributeType.Strength), Is.True);
+            Assert.That(progress.TrySpendUpgradePoint(), Is.True);
+            Assert.That(progress.TrySpendUpgradePoint(), Is.False);
+            Assert.That(progress.UnspentPoints, Is.Zero);
+            Assert.That(progress.Get(AttributeType.Strength), Is.EqualTo(1));
+        }
+
+        [Test]
         public void NewProgressionStartsAtLevelOne()
         {
             var oldRun = new LevelProgression();

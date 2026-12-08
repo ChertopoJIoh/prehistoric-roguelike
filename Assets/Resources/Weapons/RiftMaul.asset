@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: faccbfe22aeb46045b3d46aa12849d0c, type: 3}
+  m_Name: RiftMaul
+  m_EditorClassIdentifier:
+  displayName: Молот разлома
+  description: Оружие для поздних локаций.
+  sortOrder: 15
+  unlockEra: 4
+  baseDamage: 31
+  primaryAttribute: 0
+  primaryScaling: 0.14
+  hasSecondaryAttribute: 0
+  secondaryAttribute: 0
+  secondaryScaling: 0.035
+  attackCooldown: 0.65
+  hitboxSize: {x: 2.68, y: 1.3}
+  hitboxOffset: 1.4
+  knockback: 8
+  attackProjectileSpeed: 0
+  attackProjectileRange: 1
+  attackProjectileRadius: 0.14
+  attackProjectileAppearance: {fileID: 0}
+  abilityName: Разлом земли
+  abilityCooldown: 5.5
+  ability: 17
+  abilityDamage: 47
+  intelligenceScaling: 0.12
+  abilityArea: {x: 5.3, y: 2.65}
+  stunDuration: 1.45
+  dashDistance: 4.5
+  projectileSpeed: 16
+  projectileRadius: 0.22
+  projectileRange: 13
+  abilityProjectileAppearance: {fileID: 0}
+  color: {r: 0.97, g: 0.64, b: 0.48, a: 1}
+  appearance: {fileID: 21300000, guid: 9a9f708d4bd0432a95a4508227bb965b, type: 3}
+  hunterAbility: 1
+  hunterAbilityName: Глушащий разлом
+  shamanAbility: 6
+  shamanAbilityName: Обвал вокруг

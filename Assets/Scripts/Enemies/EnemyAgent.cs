@@ -23,6 +23,8 @@ namespace PrehistoricRoguelike.Enemies
         private bool chargeHit;
         private bool playerEnteredArena;
         private float chargeTimer;
+        private float specialCooldown;
+        private bool specialAttack;
 
         internal static Health Spawn(Transform parent, Vector2 point, EnemyData config, Health player,
             float healthMultiplier = 1f, float damageMultiplier = 1f, float xpMultiplier = 1f,
@@ -78,6 +80,7 @@ namespace PrehistoricRoguelike.Enemies
             float dt = Time.fixedDeltaTime;
             Color idleColor = data.appearance != null ? Color.white : data.color;
             cooldown -= dt;
+            specialCooldown -= dt;
             if (stun > 0f)
             {
                 stun -= dt;
@@ -182,7 +185,13 @@ namespace PrehistoricRoguelike.Enemies
                     return;
 
                 GameAudio.Play("GuardianStrike");
-                if (chargeAttack)
+                if (specialAttack)
+                {
+                    cooldown = recovery;
+                    specialCooldown = boss.specialCooldown * (enraged ? boss.enragedInterval : 1f);
+                    LaunchBossSpecial(boss, origin, damage, enraged);
+                }
+                else if (chargeAttack)
                 {
                     chargeTimer = boss.chargeDuration;
                     chargeHit = false;
@@ -201,9 +210,23 @@ namespace PrehistoricRoguelike.Enemies
             if (distance > 0.05f)
                 sprite.flipX = delta.x < 0f;
 
-            bool inMelee = distance <= boss.attackRange && Mathf.Abs(delta.y) <= boss.attackHeight;
-            if (cooldown <= 0f && distance <= boss.chargeRange && sight.CanReach(origin, target))
+            bool canReach = sight.CanReach(origin, target);
+            if (boss.special != BossSpecial.None && cooldown <= 0f && specialCooldown <= 0f &&
+                distance <= boss.specialRange && canReach)
             {
+                specialAttack = true;
+                attackDirection = delta.sqrMagnitude > 0.001f ? delta.normalized : Vector2.right;
+                windup = boss.specialWindup;
+                sprite.color = new Color(0.87f, 0.51f, 1f);
+                Stop();
+                GameAudio.Play("GuardianCue");
+                return;
+            }
+
+            bool inMelee = distance <= boss.attackRange && Mathf.Abs(delta.y) <= boss.attackHeight;
+            if (cooldown <= 0f && distance <= boss.chargeRange && canReach)
+            {
+                specialAttack = false;
                 chargeAttack = !inMelee && distance > boss.attackRange;
                 attackDirection = Vector2.right * Mathf.Sign(delta.x);
                 windup = Mathf.Max(dt, boss.attackWindup * (enraged ? 0.78f : 1f));
@@ -216,6 +239,31 @@ namespace PrehistoricRoguelike.Enemies
             float velocity = distance > boss.attackRange * 0.55f
                 ? BossVelocity(origin.x, Mathf.Sign(delta.x) * boss.speed * speedFactor, dt) : 0f;
             body.linearVelocity = new Vector2(velocity, body.linearVelocity.y);
+        }
+
+        private void LaunchBossSpecial(BossData boss, Vector2 origin, int damage, bool enraged)
+        {
+            if (boss.special == BossSpecial.GroundWaves)
+            {
+                float floor = origin.y - boss.size.y * 0.5f;
+                Vector2 start = new Vector2(origin.x, floor + boss.projectileRadius + 0.12f);
+                LaunchBossShot(boss, start, Vector2.left, damage);
+                LaunchBossShot(boss, start, Vector2.right, damage);
+                return;
+            }
+
+            int wings = enraged ? 2 : 1;
+            for (int i = -wings; i <= wings; i++)
+            {
+                Vector2 direction = Quaternion.Euler(0f, 0f, i * 13f) * attackDirection;
+                LaunchBossShot(boss, origin, direction, Mathf.RoundToInt(damage * 0.72f));
+            }
+        }
+
+        private void LaunchBossShot(BossData boss, Vector2 from, Vector2 heading, int damage)
+        {
+            Projectile.Spawn(transform.parent, from, heading, health, player, damage, boss.projectileRadius,
+                boss.projectileSpeed, boss.specialRange, Color.white, boss.specialAppearance);
         }
 
         private float BossVelocity(float x, float velocity, float dt)

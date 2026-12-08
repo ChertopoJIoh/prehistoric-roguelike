@@ -33,3 +33,11 @@ MonoBehaviour:
   enemyXpStep: 0.45
   mushroomHealing: 25
   wallColor: {r: 0.36, g: 0.27, b: 0.2, a: 1}
+  accent: {r: 0.88, g: 0.68, b: 0.38, a: 1}
+  arrivalHealing: 0
+  spikeDamage: 11
+  steamDamage: 15
+  playerSkins:
+  - {fileID: 21300000, guid: 3ba04f3eee704a50888a3f3ce59610dd, type: 3}
+  - {fileID: 21300000, guid: bb6d192047b849a6844e4fd1e2265cf5, type: 3}
+  - {fileID: 21300000, guid: 59bc8cace9dd4b5b9ad67b94521bb361, type: 3}

@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67dac6e34bd940a69a00000000000001, type: 3}
+  m_Name: IronAge
+  m_EditorClassIdentifier:
+  displayName: Железный век
+  startRoom: {fileID: 4900000, guid: 558d935c49b54fd19231157ffe9907de, type: 3}
+  combatRooms: 
+  - {fileID: 4900000, guid: e314daba53d34548814a6511725b30ea, type: 3}
+  - {fileID: 4900000, guid: db089647dca847edaa2b7b8af66369eb, type: 3}
+  - {fileID: 4900000, guid: 8ab798a1fd2e4e338cbd1a7ccbe06c74, type: 3}
+  - {fileID: 4900000, guid: 6047c73de1ac43a89f988f9200ca637b, type: 3}
+  - {fileID: 4900000, guid: 80ebfcba202c4e4cb7f51be06d1b7dfd, type: 3}
+  - {fileID: 4900000, guid: fb6f0d8d5fe249ef91c03569e1e46fc7, type: 3}
+  bossRoom: {fileID: 4900000, guid: 66e9b984f16849c09734faf01e4447b4, type: 3}
+  enemies: 
+  - {fileID: 11400000, guid: eab8b3cf9cb94e06911cc7a44da8a496, type: 2}
+  - {fileID: 11400000, guid: 762a721b3c7841fe83047a4396af519c, type: 2}
+  - {fileID: 11400000, guid: 95e37cebc20a4efeaa96457a462437fd, type: 2}
+  boss: {fileID: 11400000, guid: 08b4042e8377438a9439e9b76c0c01bd, type: 2}
+  combatRoomCount: 5
+  enemyHealthStep: 0.1
+  enemyDamageStep: 0.06
+  enemyXpStep: 0.28
+  mushroomHealing: 42
+  wallColor: {r: 0.37, g: 0.45, b: 0.53, a: 1}
+  accent: {r: 0.64, g: 0.83, b: 1, a: 1}
+  arrivalHealing: 50
+  spikeDamage: 16
+  steamDamage: 20
+  playerSkins:
+  - {fileID: 21300000, guid: b990ed9d8b03426787d8b9076be7eff0, type: 3}
+  - {fileID: 21300000, guid: 5dc7231a283b42f69382a340a85fd21c, type: 3}
+  - {fileID: 21300000, guid: 8e8eaad84995438d8ecbb768309c7185, type: 3}

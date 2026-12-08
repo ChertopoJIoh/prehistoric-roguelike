@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: faccbfe22aeb46045b3d46aa12849d0c, type: 3}
+  m_Name: FlintKnives
+  m_EditorClassIdentifier:
+  displayName: Кремнёвые ножи
+  description: Очень короткие и быстрые удары.
+  sortOrder: 11
+  unlockEra: 1
+  baseDamage: 8
+  primaryAttribute: 1
+  primaryScaling: 0.13
+  hasSecondaryAttribute: 0
+  attackCooldown: 0.28
+  hitboxSize: {x: 1.2, y: 1.25}
+  hitboxOffset: 0.83
+  knockback: 1
+  attackProjectileSpeed: 0
+  attackProjectileRange: 1
+  attackProjectileRadius: 0.13
+  attackProjectileAppearance: {fileID: 0}
+  abilityName: Рывок с ножами
+  abilityCooldown: 4.4
+  ability: 11
+  abilityDamage: 16
+  intelligenceScaling: 0.11
+  abilityArea: {x: 4.8, y: 2.4}
+  stunDuration: 1.3
+  dashDistance: 3.65
+  projectileSpeed: 12
+  projectileRadius: 0.18
+  projectileRange: 9
+  abilityProjectileAppearance: {fileID: 0}
+  color: {r: 0.72, g: 0.84, b: 0.83, a: 1}
+  appearance: {fileID: 21300000, guid: c1f8d03d310340d59d7b905567354a5f, type: 3}
+  hunterAbility: 4
+  hunterAbilityName: Треугольник ножей
+  shamanAbility: 20
+  shamanAbilityName: Три быстрых броска

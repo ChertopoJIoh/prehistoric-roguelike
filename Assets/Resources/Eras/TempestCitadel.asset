@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67dac6e34bd940a69a00000000000001, type: 3}
+  m_Name: TempestCitadel
+  m_EditorClassIdentifier:
+  displayName: Грозовая цитадель
+  startRoom: {fileID: 4900000, guid: 8a8e65d1ae8f4178aa73963ab62440f3, type: 3}
+  combatRooms: 
+  - {fileID: 4900000, guid: 74f98d855ccf47dc9906e4ba84ae9472, type: 3}
+  - {fileID: 4900000, guid: 481eca3212b0431a8d752dbe79798e60, type: 3}
+  - {fileID: 4900000, guid: 2b7dd847f5d247dc8d06bf0ec9ed7b36, type: 3}
+  - {fileID: 4900000, guid: 9caf108520be4531871089fae88de2e9, type: 3}
+  - {fileID: 4900000, guid: 850b69294ff24cfeb70b1b9ccfab27ea, type: 3}
+  - {fileID: 4900000, guid: f1b421289b4b421985b3d25fa4faee98, type: 3}
+  bossRoom: {fileID: 4900000, guid: d025d4733dc04c4080c9101ca57affad, type: 3}
+  enemies: 
+  - {fileID: 11400000, guid: c520604ea6904330b5ab1d6bd8d9c0dc, type: 2}
+  - {fileID: 11400000, guid: 2593b56fbd464f508d11f3f67f2867cf, type: 2}
+  - {fileID: 11400000, guid: b3eedadda4b4479385386623773261ca, type: 2}
+  boss: {fileID: 11400000, guid: 1ed9a73fd19b4f58b8a9b3723cfa7af9, type: 2}
+  combatRoomCount: 5
+  enemyHealthStep: 0.09
+  enemyDamageStep: 0.06
+  enemyXpStep: 0.25
+  mushroomHealing: 55
+  wallColor: {r: 0.27, g: 0.4, b: 0.56, a: 1}
+  accent: {r: 0.64, g: 0.75, b: 1, a: 1}
+  arrivalHealing: 65
+  spikeDamage: 20
+  steamDamage: 23
+  playerSkins:
+  - {fileID: 21300000, guid: 900305f1446a4d518c983145c9903213, type: 3}
+  - {fileID: 21300000, guid: d0eb920cb20541e2a330eaed8332c8ab, type: 3}
+  - {fileID: 21300000, guid: e2cc9dacc308460580f9843ffe0988c2, type: 3}

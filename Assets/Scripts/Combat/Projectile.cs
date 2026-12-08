@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using PrehistoricRoguelike.Core;
 using UnityEngine;
@@ -16,9 +17,11 @@ namespace PrehistoricRoguelike.Combat
         private float radius;
         private float speed;
         private float remaining;
+        private Action<Vector2> onImpact;
 
         internal static void Spawn(Transform parent, Vector2 position, Vector2 heading, Health source,
-            Health target, int damage, float radius, float speed, float range, Color color, Sprite appearance = null)
+            Health target, int damage, float radius, float speed, float range, Color color, Sprite appearance = null,
+            Action<Vector2> onImpact = null)
         {
             var shot = new GameObject("Projectile");
             shot.transform.SetParent(parent, false);
@@ -39,6 +42,7 @@ namespace PrehistoricRoguelike.Combat
             projectile.radius = radius;
             projectile.speed = speed;
             projectile.remaining = range;
+            projectile.onImpact = onImpact;
         }
 
         private void FixedUpdate()
@@ -71,6 +75,7 @@ namespace PrehistoricRoguelike.Combat
             {
                 if (victim != null && victim.TakeDamage(damage))
                     DamagePopups.Spawn(victim.transform.position + Vector3.up, damage.ToString(), Color.white);
+                onImpact?.Invoke((Vector2)transform.position + direction * Mathf.Max(0f, nearest - 0.06f));
                 Destroy(gameObject);
                 return;
             }
@@ -78,7 +83,10 @@ namespace PrehistoricRoguelike.Combat
             transform.position += (Vector3)(direction * distance);
             remaining -= distance;
             if (remaining <= 0f)
+            {
+                onImpact?.Invoke(transform.position);
                 Destroy(gameObject);
+            }
         }
     }
 }

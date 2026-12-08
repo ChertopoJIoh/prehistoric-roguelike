@@ -14,3 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   eras:
   - {fileID: 11400000, guid: 67dac6e34bd940a69a0000000000000f, type: 2}
+  - {fileID: 11400000, guid: c729fa234aeb44deb9fe8460542a77dc, type: 2}
+  - {fileID: 11400000, guid: 446ebb1310124016a5e846311796293f, type: 2}
+  - {fileID: 11400000, guid: 11c228e0cc454942a0460d5d9f39ccb8, type: 2}
+  - {fileID: 11400000, guid: 0f3ca14185e04595ad95eba41e6fbdb4, type: 2}

@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: faccbfe22aeb46045b3d46aa12849d0c, type: 3}
+  m_Name: BronzeAxe
+  m_EditorClassIdentifier:
+  displayName: Бронзовый топор
+  description: Широкий рубящий удар и оглушение.
+  sortOrder: 3
+  unlockEra: 2
+  baseDamage: 18
+  primaryAttribute: 0
+  primaryScaling: 0.12
+  hasSecondaryAttribute: 0
+  secondaryAttribute: 0
+  secondaryScaling: 0.03
+  attackCooldown: 0.57
+  hitboxSize: {x: 2.1, y: 1.3}
+  hitboxOffset: 1.2
+  knockback: 6
+  attackProjectileSpeed: 0
+  attackProjectileRange: 8
+  attackProjectileRadius: 0.14
+  abilityName: Раскол строя
+  abilityCooldown: 5.2
+  ability: 5
+  abilityDamage: 28
+  intelligenceScaling: 0.12
+  abilityArea: {x: 4.7, y: 2.5}
+  stunDuration: 1.35
+  dashDistance: 3.55
+  projectileSpeed: 12
+  projectileRadius: 0.27
+  projectileRange: 13
+  color: {r: 0.97, g: 0.68, b: 0.34, a: 1}
+  appearance: {fileID: 21300000, guid: 4e4a38529db647cca75f5808ba93d277, type: 3}
+  hunterAbility: 15
+  hunterAbilityName: Таран обухом
+  shamanAbility: 16
+  shamanAbilityName: Двойной раскол

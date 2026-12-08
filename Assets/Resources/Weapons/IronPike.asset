@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: faccbfe22aeb46045b3d46aa12849d0c, type: 3}
+  m_Name: IronPike
+  m_EditorClassIdentifier:
+  displayName: Железная пика
+  description: Дальний укол и длинный пробивающий рывок.
+  sortOrder: 7
+  unlockEra: 3
+  baseDamage: 16
+  primaryAttribute: 1
+  primaryScaling: 0.12
+  hasSecondaryAttribute: 1
+  secondaryAttribute: 0
+  secondaryScaling: 0.03
+  attackCooldown: 0.33
+  hitboxSize: {x: 3, y: 0.7}
+  hitboxOffset: 1.65
+  knockback: 4
+  attackProjectileSpeed: 0
+  attackProjectileRange: 9.5
+  attackProjectileRadius: 0.14
+  abilityName: Дальний прокол
+  abilityCooldown: 3.6
+  ability: 10
+  abilityDamage: 28
+  intelligenceScaling: 0.12
+  abilityArea: {x: 1.4, y: 1.5}
+  stunDuration: 1.35
+  dashDistance: 4.25
+  projectileSpeed: 15
+  projectileRadius: 0.27
+  projectileRange: 13
+  color: {r: 0.63, g: 0.91, b: 0.87, a: 1}
+  appearance: {fileID: 21300000, guid: 18cae5c8cfb24a8b86b18223636b0022, type: 3}
+  hunterAbility: 2
+  hunterAbilityName: Прорыв пики
+  shamanAbility: 18
+  shamanAbilityName: Разворот пики

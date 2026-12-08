@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67dac6e34bd940a69a00000000000003, type: 3}
+  m_Name: IronCaster
+  m_EditorClassIdentifier:
+  displayName: Заклинатель кузни
+  maxHealth: 67
+  xp: 55
+  speed: 2.85
+  detectionRange: 9
+  attackRange: 7.3
+  attackWindup: 0.46
+  attackCooldown: 1.03
+  damage: 14
+  projectileSpeed: 10.5
+  projectileRadius: 0.2
+  size: {x: 0.83, y: 1.38}
+  color: {r: 0.68, g: 0.77, b: 0.94, a: 1}
+  appearance: {fileID: 21300000, guid: a9d985e1891b4de99bf996ef443ce685, type: 3}

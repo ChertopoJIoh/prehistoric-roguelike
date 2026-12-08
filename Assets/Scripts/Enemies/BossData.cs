@@ -22,5 +22,15 @@ namespace PrehistoricRoguelike.Enemies
         [Min(0f)] public float chargeDuration = 0.5f;
         /// <summary>Высота, выше которой прыжок позволяет избежать удара босса.</summary>
         [Min(0f)] public float attackHeight = 1.15f;
+        /// <summary>Дополнительный приём босса.</summary>
+        public BossSpecial special;
+        /// <summary>Период восстановления дополнительного приёма.</summary>
+        [Min(0.1f)] public float specialCooldown = 4f;
+        /// <summary>Дальность применения и полёта снарядов дополнительного приёма.</summary>
+        [Min(0.1f)] public float specialRange = 10f;
+        /// <summary>Длительность предупреждения перед дополнительным приёмом.</summary>
+        [Min(0.1f)] public float specialWindup = 0.6f;
+        /// <summary>Спрайт снаряда дополнительного приёма.</summary>
+        public Sprite specialAppearance;
     }
 }

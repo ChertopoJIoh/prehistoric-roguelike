@@ -37,6 +37,7 @@ namespace PrehistoricRoguelike.Tests
                 Assert.That(DamageCalculator.Compute(weapon, stats), Is.EqualTo(12));
                 weapon.hasSecondaryAttribute = true;
                 Assert.That(DamageCalculator.Compute(weapon, stats), Is.EqualTo(15));
+                Assert.That(DamageCalculator.Compute(weapon, stats, 1.18f), Is.EqualTo(18));
             }
             finally
             {

@@ -38,3 +38,7 @@ MonoBehaviour:
   projectileRange: 11
   color: {r: 0.55, g: 0.35, b: 0.2, a: 1}
   appearance: {fileID: 21300000, guid: 6c4546ccdf094e31b7fd6e3061b756b9, type: 3}
+  hunterAbility: 5
+  hunterAbilityName: Ударная волна
+  shamanAbility: 15
+  shamanAbilityName: Сбивающий удар

@@ -51,6 +51,16 @@ namespace PrehistoricRoguelike.Player
             Xp = (int)available;
         }
 
+        /// <summary>Тратит одно свободное очко на улучшение экипировки.</summary>
+        public bool TrySpendUpgradePoint()
+        {
+            if (UnspentPoints <= 0)
+                return false;
+
+            UnspentPoints--;
+            return true;
+        }
+
         /// <summary>Тратит одно очко на допустимый атрибут.</summary>
         public bool TrySpendPoint(AttributeType type)
         {

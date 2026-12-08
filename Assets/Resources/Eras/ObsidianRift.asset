@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67dac6e34bd940a69a00000000000001, type: 3}
+  m_Name: ObsidianRift
+  m_EditorClassIdentifier:
+  displayName: Обсидиановый разлом
+  startRoom: {fileID: 4900000, guid: 8200192d578c4ad7aca6182c7ae7b08a, type: 3}
+  combatRooms: 
+  - {fileID: 4900000, guid: 0cdd06fe983c44d2a1f308be34aa3bd7, type: 3}
+  - {fileID: 4900000, guid: ae48faa5536a43dd9f0a10dfc4e598b6, type: 3}
+  - {fileID: 4900000, guid: 84575c6f0d4440eb8c0e394cd30395ce, type: 3}
+  - {fileID: 4900000, guid: 3ba2bdc7fb184abfb0c56be9e949409b, type: 3}
+  - {fileID: 4900000, guid: 6806c6c0412b4b389c95bcc9b5014a8e, type: 3}
+  bossRoom: {fileID: 4900000, guid: f09a2459251a4bcfad5a598b3f482264, type: 3}
+  enemies: 
+  - {fileID: 11400000, guid: cb6598935dae4db58a7b2f1870f83336, type: 2}
+  - {fileID: 11400000, guid: 4b0cb481240f49a7adbda8de5d46757a, type: 2}
+  - {fileID: 11400000, guid: 9b4c66d2408c418cb001caa36a7e8d4e, type: 2}
+  boss: {fileID: 11400000, guid: be5ec9fbb7664282bfc03919f02de141, type: 2}
+  combatRoomCount: 4
+  enemyHealthStep: 0.09
+  enemyDamageStep: 0.06
+  enemyXpStep: 0.25
+  mushroomHealing: 50
+  wallColor: {r: 0.53, g: 0.32, b: 0.41, a: 1}
+  accent: {r: 1, g: 0.57, b: 0.45, a: 1}
+  arrivalHealing: 60
+  spikeDamage: 18
+  steamDamage: 21
+  playerSkins:
+  - {fileID: 21300000, guid: c17d9689b85c4600b73860023c63a492, type: 3}
+  - {fileID: 21300000, guid: eac4fdbaec1746a9a322d556368dbb41, type: 3}
+  - {fileID: 21300000, guid: 2168b88e3a474cbabde4a8082aace3cd, type: 3}

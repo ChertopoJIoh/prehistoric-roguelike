@@ -43,6 +43,11 @@ namespace PrehistoricRoguelike.Core
 
         /// <summary>Текущая эпоха.</summary>
         public EraData CurrentEra => run.eras[eraIndex];
+        internal int EraNumber => eraIndex + 1;
+        internal int EraCount => run.eras.Length;
+        internal bool AtTitle { get; private set; }
+        internal Sprite TitleSkin => run.eras[0].playerSkins is { Length: > 0 } skins ? skins[0] : null;
+        internal float EraStartedAt { get; private set; }
         /// <summary>Подпись участка, в котором находится игрок.</summary>
         public string RoomLabel => level == null || Player == null ? string.Empty :
             level.RoomLabelAt(Player.transform.position.x);
@@ -86,7 +91,7 @@ namespace PrehistoricRoguelike.Core
                 Debug.LogError("Resources/Run must define at least one era.", this);
                 return;
             }
-            RestartRun();
+            ShowTitle();
         }
 
         private void OnDestroy()
@@ -100,6 +105,13 @@ namespace PrehistoricRoguelike.Core
 
         private void Update()
         {
+            if (AtTitle)
+            {
+                if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter))
+                    RestartRun();
+                return;
+            }
+
             if (Player == null)
                 return;
 
@@ -134,22 +146,44 @@ namespace PrehistoricRoguelike.Core
         /// <summary>Начинает забег заново: пересоздает мир и игрока.</summary>
         public void RestartRun()
         {
+            ClearRun();
+            AtTitle = false;
+            Time.timeScale = 1f;
+            worldRoot = new GameObject("Run").transform;
+            Player = SpawnPlayer(Vector2.zero);
+            BuildEra();
+        }
+
+        /// <summary>Завершает текущий забег и возвращает к стартовому экрану.</summary>
+        public void ShowTitle()
+        {
+            ClearRun();
+            AtTitle = true;
+            Time.timeScale = 0f;
+        }
+
+        private void ClearRun()
+        {
             Won = false;
             Paused = false;
             advanceRequested = false;
-            levelMenu.SetOpen(false);
-            Time.timeScale = 1f;
             eraIndex = 0;
+            levelMenu.SetOpen(false);
             DamagePopups.Clear();
             if (worldRoot != null)
             {
                 worldRoot.gameObject.SetActive(false);
                 Destroy(worldRoot.gameObject);
             }
-            worldRoot = new GameObject("Run").transform;
+            worldRoot = null;
             eraRoot = null;
-            Player = SpawnPlayer(Vector2.zero);
-            BuildEra();
+            level = null;
+            Boss = null;
+            Player = null;
+            PlayerAttributes = null;
+            PlayerWeapon = null;
+            evolution = null;
+            cameraFollow.SetTarget(null, false);
         }
 
         private void SetupCamera()
@@ -179,7 +213,7 @@ namespace PrehistoricRoguelike.Core
         /// <summary>Открывает или закрывает меню паузы.</summary>
         public void SetPaused(bool paused)
         {
-            if (IsFinished || levelMenu.IsOpen)
+            if (AtTitle || IsFinished || levelMenu.IsOpen)
                 return;
             GameAudio.Play("Click");
             Paused = paused;
@@ -201,6 +235,14 @@ namespace PrehistoricRoguelike.Core
             Vector2 spawn = level.Build(era, out Vector2 bossPoint, out Vector2 exitPoint);
 
             Player.Teleport(spawn);
+            evolution.SetEraSkins(era.playerSkins);
+            PlayerWeapon.SetEra(EraNumber);
+            EraStartedAt = Time.time;
+            if (eraIndex > 0)
+            {
+                Player.Health.Heal(era.arrivalHealing);
+                GameAudio.Play("Gate");
+            }
             PlayerWeapon.ProjectileParent = eraRoot;
             level.SpawnEncounters(era, Player.Health);
 

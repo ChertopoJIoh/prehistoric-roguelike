@@ -24,6 +24,8 @@ namespace PrehistoricRoguelike.Level
         private readonly List<int> roomEnds = new List<int>();
         private readonly List<RoomEncounter> encounters = new List<RoomEncounter>();
         private readonly List<Vector2> mushrooms = new List<Vector2>();
+        private readonly List<Vector2> spikes = new List<Vector2>();
+        private readonly List<Vector2> steamVents = new List<Vector2>();
         internal Vector2 BossArena { get; private set; }
 
         internal string RoomLabelAt(float x)
@@ -73,10 +75,10 @@ namespace PrehistoricRoguelike.Level
             var plants = new Tile[Surfaces.Length];
             for (int i = 0; i < Surfaces.Length; i++)
             {
-                Color rockTint = Color.Lerp(RockTints[i], era.wallColor, 0.15f);
+                Color rockTint = Color.Lerp(RockTints[i], era.wallColor, 0.45f);
                 rock[i] = NewTile("Rock", rockTint, true);
                 exteriorRock[i] = NewTile("Rock", rockTint * new Color(0.82f, 0.82f, 0.86f), false);
-                surface[i] = NewTile(Surfaces[i], Color.white, true);
+                surface[i] = NewTile(Surfaces[i], Color.Lerp(Color.white, era.accent, 0.27f), true);
                 plants[i] = NewTile(Plants[i], new Color(0.72f, 0.74f, 0.68f), false);
             }
 
@@ -121,8 +123,10 @@ namespace PrehistoricRoguelike.Level
                             case 'E': encounter?.SpawnPoints.Add(position); break;
                             case 'B': boss = position; break;
                             case 'X': exit = position; break;
+                            case '^': spikes.Add(new Vector2(cell.x + 0.5f, cell.y)); break;
+                            case '!': steamVents.Add(new Vector2(cell.x + 0.5f, cell.y)); break;
                             case '.':
-                                if (combat && roomIndex % 2 == 0 && x == 1 && y == 1 &&
+                                if (((combat && x == 1) || (last && x == 2)) && y == 1 &&
                                     rows[line + 1][x] == '#' && rows[line - 1][x] == '.')
                                     mushrooms.Add(new Vector2(cell.x + 0.5f, cell.y + 0.38f));
                                 if (x > 1 && x < width - 1 && (x + width) % 5 == 0 &&
@@ -165,6 +169,10 @@ namespace PrehistoricRoguelike.Level
 
             foreach (Vector2 point in mushrooms)
                 HealingMushroom.Spawn(transform, point, player, era.mushroomHealing);
+            foreach (Vector2 point in spikes)
+                TerrainTrap.Spawn(transform, point, player, era, false);
+            foreach (Vector2 point in steamVents)
+                TerrainTrap.Spawn(transform, point, player, era, true);
         }
 
         private static void FillExterior(Tilemap backdrop, int x, int width, int height,

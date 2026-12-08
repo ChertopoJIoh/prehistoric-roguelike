@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: faccbfe22aeb46045b3d46aa12849d0c, type: 3}
+  m_Name: RuneTalisman
+  m_EditorClassIdentifier:
+  displayName: Рунный талисман
+  description: Частые заряды ближней дальности и оглушающий импульс.
+  sortOrder: 13
+  unlockEra: 1
+  baseDamage: 6
+  primaryAttribute: 2
+  primaryScaling: 0.13
+  hasSecondaryAttribute: 0
+  attackCooldown: 0.28
+  hitboxSize: {x: 1, y: 1.25}
+  hitboxOffset: 1
+  knockback: 0
+  attackProjectileSpeed: 13
+  attackProjectileRange: 4.7
+  attackProjectileRadius: 0.13
+  attackProjectileAppearance: {fileID: 0}
+  abilityName: Рунная защита
+  abilityCooldown: 4.9
+  ability: 21
+  abilityDamage: 18
+  intelligenceScaling: 0.11
+  abilityArea: {x: 3.8, y: 2.4}
+  stunDuration: 1.5
+  dashDistance: 3.65
+  projectileSpeed: 12
+  projectileRadius: 0.18
+  projectileRange: 9
+  abilityProjectileAppearance: {fileID: 0}
+  color: {r: 0.43, g: 0.91, b: 0.72, a: 1}
+  appearance: {fileID: 21300000, guid: 35c7d76521914cdaafbb9df288894759, type: 3}
+  hunterAbility: 22
+  hunterAbilityName: Взрывная руна
+  shamanAbility: 3
+  shamanAbilityName: Рунный сгусток

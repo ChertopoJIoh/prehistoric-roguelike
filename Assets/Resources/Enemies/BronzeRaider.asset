@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67dac6e34bd940a69a00000000000003, type: 3}
+  m_Name: BronzeRaider
+  m_EditorClassIdentifier:
+  displayName: Налётчик
+  maxHealth: 55
+  xp: 43
+  speed: 4.2
+  detectionRange: 9
+  attackRange: 1.48
+  attackWindup: 0.46
+  attackCooldown: 1.03
+  damage: 12
+  projectileSpeed: 0
+  projectileRadius: 0.2
+  size: {x: 0.83, y: 1.38}
+  color: {r: 0.85, g: 0.64, b: 0.38, a: 1}
+  appearance: {fileID: 21300000, guid: 47d5c75ed133418290ec686d2f339587, type: 3}

@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: faccbfe22aeb46045b3d46aa12849d0c, type: 3}
+  m_Name: BronzeSword
+  m_EditorClassIdentifier:
+  displayName: Бронзовый хопеш
+  description: Быстрые рубящие атаки и выпад.
+  sortOrder: 4
+  unlockEra: 2
+  baseDamage: 13
+  primaryAttribute: 1
+  primaryScaling: 0.12
+  hasSecondaryAttribute: 1
+  secondaryAttribute: 0
+  secondaryScaling: 0.03
+  attackCooldown: 0.31
+  hitboxSize: {x: 1.9, y: 0.7}
+  hitboxOffset: 1.1
+  knockback: 3
+  attackProjectileSpeed: 0
+  attackProjectileRange: 8
+  attackProjectileRadius: 0.14
+  abilityName: Два встречных разреза
+  abilityCooldown: 3.9
+  ability: 18
+  abilityDamage: 23
+  intelligenceScaling: 0.12
+  abilityArea: {x: 1.4, y: 1.5}
+  stunDuration: 1.35
+  dashDistance: 3.55
+  projectileSpeed: 12
+  projectileRadius: 0.27
+  projectileRange: 13
+  color: {r: 0.93, g: 0.65, b: 0.38, a: 1}
+  appearance: {fileID: 21300000, guid: 4a2c8b8226c948ac869edc8ad9747b6e, type: 3}
+  hunterAbility: 11
+  hunterAbilityName: Рывок с клинками
+  shamanAbility: 10
+  shamanAbilityName: Разрез ветром
