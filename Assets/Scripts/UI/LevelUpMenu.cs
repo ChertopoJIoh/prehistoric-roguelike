@@ -23,6 +23,8 @@ namespace PrehistoricRoguelike.UI
         /// <summary>Открывает или закрывает меню.</summary>
         public void SetOpen(bool open)
         {
+            if (IsOpen != open)
+                GameAudio.Play("Click", 0.7f);
             IsOpen = open;
             Time.timeScale = open ? 0f : 1f;
         }

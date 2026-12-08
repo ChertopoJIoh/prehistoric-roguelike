@@ -165,6 +165,7 @@ namespace PrehistoricRoguelike.Player
             rollTimer = Stats.rollDuration;
             rollCooldownTimer = Stats.rollCooldown;
             health.PushInvulnerable();
+            GameAudio.Play("Roll", 0.65f);
         }
 
         private void EndRoll()

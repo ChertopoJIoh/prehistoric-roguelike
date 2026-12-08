@@ -135,6 +135,7 @@ namespace PrehistoricRoguelike.Weapons
             Vector2 origin = transform.position;
             Vector2 direction = Vector2.right * controller.Facing;
             BeginAttackMotion(0.33f, false);
+            GameAudio.Play(Current.ability == AbilityKind.Fireball ? "Cast" : "Thrust");
             switch (Current.ability)
             {
                 case AbilityKind.StunArea:
@@ -225,6 +226,7 @@ namespace PrehistoricRoguelike.Weapons
             if (strikePending && progress >= StrikeFrame)
             {
                 strikePending = false;
+                GameAudio.Play(Current.ability == AbilityKind.PiercingDash ? "Thrust" : "Swing");
                 var offset = new Vector2(controller.Facing * Current.hitboxOffset, 0.1f);
                 HitArea(transform.position, offset, Current.hitboxSize, CurrentDamage, Current.knockback, 0f);
             }

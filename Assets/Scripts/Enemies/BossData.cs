@@ -14,5 +14,13 @@ namespace PrehistoricRoguelike.Enemies
         public float enragedDamage = 1.4f;
         /// <summary>Множитель интервала атак во второй фазе.</summary>
         public float enragedInterval = 0.65f;
+        /// <summary>Дальность, с которой босс может начать рывок.</summary>
+        [Min(0f)] public float chargeRange = 7f;
+        /// <summary>Скорость рывка.</summary>
+        [Min(0f)] public float chargeSpeed = 11f;
+        /// <summary>Длительность рывка после предупреждения.</summary>
+        [Min(0f)] public float chargeDuration = 0.5f;
+        /// <summary>Высота, выше которой прыжок позволяет избежать удара босса.</summary>
+        [Min(0f)] public float attackHeight = 1.15f;
     }
 }

@@ -28,4 +28,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 67dac6e34bd940a69a0000000000000d, type: 2}
   boss: {fileID: 11400000, guid: 67dac6e34bd940a69a0000000000000e, type: 2}
   combatRoomCount: 5
+  enemyHealthStep: 0.12
+  enemyDamageStep: 0.08
+  enemyXpStep: 0.45
+  mushroomHealing: 25
   wallColor: {r: 0.36, g: 0.27, b: 0.2, a: 1}

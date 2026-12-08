@@ -24,7 +24,7 @@ namespace PrehistoricRoguelike.UI
 
             DrawPopups();
             GUI.Label(new Rect(Screen.width - 235, 20, 215, 26), game.CurrentEra.displayName, labelStyle);
-            GUI.Label(new Rect(Screen.width - 235, 48, 215, 24), game.RoomLabel, smallStyle);
+            GUI.Label(new Rect(Screen.width - 325, 48, 305, 24), game.RoomLabel, smallStyle);
             if (game.Boss != null && !game.Boss.IsDead &&
                 Mathf.Abs(game.Player.transform.position.x - game.Boss.transform.position.x) < game.CurrentEra.boss.detectionRange)
             {
@@ -44,7 +44,12 @@ namespace PrehistoricRoguelike.UI
             {
                 DrawBar(new Rect(20, 52, 280, 18), (float)attributes.Xp / attributes.XpToNextLevel,
                     new Color(0.95f, 0.8f, 0.2f), null);
-                GUI.Label(new Rect(310, 48, 400, 26), $"Ур. {attributes.Level}", labelStyle);
+                string stage = game.Evolution?.Current?.displayName;
+                string status = stage == null ? $"Ур. {attributes.Level}" : $"Ур. {attributes.Level} · {stage}";
+                GUI.Label(new Rect(310, 48, 400, 26), status, labelStyle);
+                if (game.Evolution != null && game.Evolution.NoticeVisible && !game.IsFinished)
+                    GUI.Label(new Rect((Screen.width - 560) / 2f, 92, 560, 62),
+                        $"Эволюция: {stage}", titleStyle);
                 if (attributes.UnspentPoints > 0)
                     GUI.Label(new Rect(20, 76, 500, 26), $"Есть очки прокачки: {attributes.UnspentPoints} — нажмите Tab", labelStyle);
             }

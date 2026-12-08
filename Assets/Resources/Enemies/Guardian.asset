@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67dac6e34bd940a69a00000000000004, type: 3}
+  m_Name: Guardian
+  m_EditorClassIdentifier: 
+  displayName: Каменный страж
+  maxHealth: 230
+  xp: 100
+  speed: 4.65
+  detectionRange: 10
+  attackRange: 2.45
+  attackWindup: 0.38
+  attackCooldown: 0.92
+  damage: 20
+  projectileSpeed: 0
+  projectileRadius: 0.18
+  size: {x: 1.45, y: 2.1}
+  color: {r: 0.61, g: 0.24, b: 0.14, a: 1}
+  enragedThreshold: 0.5
+  enragedSpeed: 1.35
+  enragedDamage: 1.4
+  enragedInterval: 0.72
+  chargeRange: 7.5
+  chargeSpeed: 10.5
+  chargeDuration: 0.5
+  attackHeight: 1.15
+  appearance: {fileID: 21300000, guid: f8683f6a2fab4c6e93ca6a2d2261d8b5, type: 3}

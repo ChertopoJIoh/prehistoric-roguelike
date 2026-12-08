@@ -21,6 +21,14 @@ namespace PrehistoricRoguelike.Level
         public BossData boss;
         /// <summary>Число боевых комнат между стартом и боссом.</summary>
         [Min(1)] public int combatRoomCount = 3;
+        /// <summary>Прибавка к базовому здоровью за каждую предыдущую боевую комнату.</summary>
+        [Min(0f)] public float enemyHealthStep = 0.12f;
+        /// <summary>Прибавка к базовому урону за каждую предыдущую боевую комнату.</summary>
+        [Min(0f)] public float enemyDamageStep = 0.08f;
+        /// <summary>Прибавка к опыту за врага за каждую предыдущую боевую комнату.</summary>
+        [Min(0f)] public float enemyXpStep = 0.45f;
+        /// <summary>Сколько здоровья восстанавливает один гриб.</summary>
+        [Min(1)] public int mushroomHealing = 25;
         /// <summary>Цвет тайлов стен и пола.</summary>
         public Color wallColor;
     }

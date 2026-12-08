@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using PrehistoricRoguelike.Core;
+using PrehistoricRoguelike.Enemies;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -12,7 +13,7 @@ namespace PrehistoricRoguelike.Level
         // Covers the view even when the camera is centered on an outer wall.
         private const int ExteriorPadding = 48;
         private static readonly string[] Surfaces = { "Moss", "Sand", "Frost" };
-        private static readonly string[] Plants = { "Fern", "Mushroom", "Reeds" };
+        private static readonly string[] Plants = { "Fern", "Reeds", "Reeds" };
         private static readonly Color[] RockTints =
         {
             new Color(0.62f, 0.66f, 0.52f),
@@ -21,6 +22,9 @@ namespace PrehistoricRoguelike.Level
         };
         private readonly List<Tile> tiles = new List<Tile>();
         private readonly List<int> roomEnds = new List<int>();
+        private readonly List<RoomEncounter> encounters = new List<RoomEncounter>();
+        private readonly List<Vector2> mushrooms = new List<Vector2>();
+        internal Vector2 BossArena { get; private set; }
 
         internal string RoomLabelAt(float x)
         {
@@ -32,10 +36,12 @@ namespace PrehistoricRoguelike.Level
                 return "Старт";
             if (index == roomEnds.Count - 1)
                 return "Логово босса";
-            return $"Комната {index} из {roomEnds.Count - 2}";
+            int remaining = encounters[index - 1].Remaining;
+            string objective = remaining > 0 ? $"Врагов осталось: {remaining}" : "Проход открыт";
+            return $"Комната {index} из {roomEnds.Count - 2} · {objective}";
         }
 
-        internal Vector2 Build(EraData era, List<Vector2> enemies, out Vector2 boss, out Vector2 exit)
+        internal Vector2 Build(EraData era, out Vector2 boss, out Vector2 exit)
         {
             var rooms = new List<TextAsset> { era.startRoom };
             var pool = new List<TextAsset>(era.combatRooms);
@@ -54,6 +60,8 @@ namespace PrehistoricRoguelike.Level
             var terrain = new GameObject("Terrain", typeof(Tilemap), typeof(TilemapRenderer));
             terrain.transform.SetParent(grid.transform, false);
             Tilemap map = terrain.GetComponent<Tilemap>();
+            var terrainCollider = terrain.AddComponent<TilemapCollider2D>();
+            Tile barricade = NewTile("Door", new Color(0.84f, 0.55f, 0.40f), true);
             var backdropObject = new GameObject("Backdrop", typeof(Tilemap), typeof(TilemapRenderer));
             backdropObject.transform.SetParent(grid.transform, false);
             backdropObject.GetComponent<TilemapRenderer>().sortingOrder = -3;
@@ -76,15 +84,21 @@ namespace PrehistoricRoguelike.Level
             Vector2 start = default;
             boss = default;
             exit = default;
-            foreach (TextAsset room in rooms)
+            for (int roomIndex = 0; roomIndex < rooms.Count; roomIndex++)
             {
+                TextAsset room = rooms[roomIndex];
                 string[] rows = room.text.Replace("\r", "").TrimEnd('\n').Split('\n');
                 int width = rows[0].Length;
-                int theme = (Array.IndexOf(era.combatRooms, room) + Surfaces.Length) % Surfaces.Length;
-                if (room == era.bossRoom)
-                    theme = 1;
-                FillExterior(backdrop, offset, width, rows.Length, exteriorRock[theme],
-                    room == era.startRoom, room == era.bossRoom);
+                int templateIndex = Array.IndexOf(era.combatRooms, room);
+                bool first = roomIndex == 0;
+                bool last = roomIndex == rooms.Count - 1;
+                bool combat = !first && !last;
+                if (last)
+                    BossArena = new Vector2(offset, offset + width);
+                int theme = last ? 1 : (templateIndex + Surfaces.Length) % Surfaces.Length;
+                FillExterior(backdrop, offset, width, rows.Length, exteriorRock[theme], first, last);
+                var gate = new BoundsInt(offset + width - 1, 1, 0, 1, rows.Length - 2, 1);
+                var encounter = combat ? new RoomEncounter(map, terrainCollider, gate, templateIndex) : null;
                 if (offset > 0)
                     backdrop.SetTile(new Vector3Int(offset + 1, 2, 0), flag);
                 for (int line = 0; line < rows.Length; line++)
@@ -104,10 +118,13 @@ namespace PrehistoricRoguelike.Level
                                 map.SetTile(cell, exposed ? surface[theme] : rock[theme]);
                                 break;
                             case 'P': start = position; break;
-                            case 'E': enemies.Add(position); break;
+                            case 'E': encounter?.SpawnPoints.Add(position); break;
                             case 'B': boss = position; break;
                             case 'X': exit = position; break;
                             case '.':
+                                if (combat && roomIndex % 2 == 0 && x == 1 && y == 1 &&
+                                    rows[line + 1][x] == '#' && rows[line - 1][x] == '.')
+                                    mushrooms.Add(new Vector2(cell.x + 0.5f, cell.y + 0.38f));
                                 if (x > 1 && x < width - 1 && (x + width) % 5 == 0 &&
                                     line + 1 < rows.Length && rows[line + 1][x] == '#')
                                     backdrop.SetTile(cell, plants[theme]);
@@ -116,11 +133,38 @@ namespace PrehistoricRoguelike.Level
                         }
                     }
                 }
+                if (encounter != null)
+                {
+                    encounters.Add(encounter);
+                    if (encounter.SpawnPoints.Count > 0)
+                        FillRock(map, gate.x, gate.y, gate.size.x, gate.size.y, barricade);
+                }
                 offset += width;
                 roomEnds.Add(offset);
             }
-            terrain.AddComponent<TilemapCollider2D>().ProcessTilemapChanges();
+            terrainCollider.ProcessTilemapChanges();
             return start;
+        }
+
+        internal void SpawnEncounters(EraData era, Health player)
+        {
+            for (int room = 0; room < encounters.Count; room++)
+            {
+                RoomEncounter encounter = encounters[room];
+                float healthMultiplier = 1f + room * era.enemyHealthStep;
+                float damageMultiplier = 1f + room * era.enemyDamageStep;
+                float xpMultiplier = 1f + room * era.enemyXpStep;
+                for (int i = 0; i < encounter.SpawnPoints.Count; i++)
+                {
+                    int type = (encounter.EnemyOffset + i) % era.enemies.Length;
+                    Health enemy = EnemyAgent.Spawn(transform, encounter.SpawnPoints[i], era.enemies[type],
+                        player, healthMultiplier, damageMultiplier, xpMultiplier);
+                    encounter.Track(enemy);
+                }
+            }
+
+            foreach (Vector2 point in mushrooms)
+                HealingMushroom.Spawn(transform, point, player, era.mushroomHealing);
         }
 
         private static void FillExterior(Tilemap backdrop, int x, int width, int height,

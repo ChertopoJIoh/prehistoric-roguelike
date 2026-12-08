@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace PrehistoricRoguelike.Player
 {
-    /// <summary>Данные будущей ступени эволюции персонажа.</summary>
+    /// <summary>Данные ступени эволюции персонажа.</summary>
     [CreateAssetMenu(menuName = "Prehistoric Roguelike/Evolution Stage")]
     public sealed class EvolutionStage : ScriptableObject
     {
@@ -11,7 +11,7 @@ namespace PrehistoricRoguelike.Player
         public string displayName;
         /// <summary>Уровень, открывающий ступень.</summary>
         [Min(1)] public int requiredLevel = 1;
-        /// <summary>Будущий спрайт персонажа.</summary>
+        /// <summary>Спрайт персонажа на этой ступени.</summary>
         public Sprite appearance;
         /// <summary>Атрибут будущего бонуса.</summary>
         public AttributeType bonusAttribute;

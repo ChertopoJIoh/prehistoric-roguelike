@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using PrehistoricRoguelike.Enemies;
 using PrehistoricRoguelike.Combat;
 using PrehistoricRoguelike.Level;
@@ -38,6 +37,7 @@ namespace PrehistoricRoguelike.Core
         private int eraIndex;
         private Transform eraRoot;
         private LevelBuilder level;
+        private PlayerEvolution evolution;
         private LevelUpMenu levelMenu;
         private bool advanceRequested;
 
@@ -48,6 +48,7 @@ namespace PrehistoricRoguelike.Core
             level.RoomLabelAt(Player.transform.position.x);
         /// <summary>Здоровье текущего босса.</summary>
         public Health Boss { get; private set; }
+        internal PlayerEvolution Evolution => evolution;
         /// <summary>Финальный босс побеждён.</summary>
         public bool Won { get; private set; }
         /// <summary>Открыто меню паузы.</summary>
@@ -76,6 +77,7 @@ namespace PrehistoricRoguelike.Core
 
             Instance = this;
             SetupCamera();
+            gameObject.AddComponent<GameAudio>();
             gameObject.AddComponent<GameHud>();
             levelMenu = gameObject.AddComponent<LevelUpMenu>();
             run = Resources.Load<RunData>("Run");
@@ -159,6 +161,9 @@ namespace PrehistoricRoguelike.Core
                 cam = go.AddComponent<Camera>();
             }
 
+            if (FindAnyObjectByType<AudioListener>() == null)
+                cam.gameObject.AddComponent<AudioListener>();
+
             cam.orthographic = true;
             cam.orthographicSize = 7f;
             cam.clearFlags = CameraClearFlags.SolidColor;
@@ -176,6 +181,7 @@ namespace PrehistoricRoguelike.Core
         {
             if (IsFinished || levelMenu.IsOpen)
                 return;
+            GameAudio.Play("Click");
             Paused = paused;
             Time.timeScale = Paused ? 0f : 1f;
         }
@@ -192,17 +198,15 @@ namespace PrehistoricRoguelike.Core
             eraRoot = new GameObject(era.displayName).transform;
             eraRoot.SetParent(worldRoot, false);
             level = eraRoot.gameObject.AddComponent<LevelBuilder>();
-            var enemyMarkers = new List<Vector2>();
-            Vector2 spawn = level.Build(era, enemyMarkers, out Vector2 bossPoint, out Vector2 exitPoint);
+            Vector2 spawn = level.Build(era, out Vector2 bossPoint, out Vector2 exitPoint);
 
             Player.Teleport(spawn);
             PlayerWeapon.ProjectileParent = eraRoot;
-            for (int i = 0; i < enemyMarkers.Count; i++)
-                EnemyAgent.Spawn(eraRoot, enemyMarkers[i], era.enemies[i % era.enemies.Length], Player.Health);
+            level.SpawnEncounters(era, Player.Health);
 
             LevelExit exit = level.CreateExit(Player.transform, exitPoint);
             exit.Entered += () => advanceRequested = true;
-            Boss = EnemyAgent.Spawn(eraRoot, bossPoint, era.boss, Player.Health);
+            Boss = EnemyAgent.Spawn(eraRoot, bossPoint, era.boss, Player.Health, bossArena: level.BossArena);
             Boss.Died += () =>
             {
                 if (Player.Health.IsDead)
@@ -212,6 +216,7 @@ namespace PrehistoricRoguelike.Core
                 else
                 {
                     Won = true;
+                    GameAudio.Play("Win");
                     Time.timeScale = 0f;
                 }
             };
@@ -247,10 +252,14 @@ namespace PrehistoricRoguelike.Core
             controller.SetVisual(visual);
             go.AddComponent<DamageFlash>().Init(bodyRenderer, controller.Health);
             PlayerAttributes = go.AddComponent<PlayerAttributes>();
+            evolution = go.AddComponent<PlayerEvolution>();
+            evolution.Init(PlayerAttributes, bodyRenderer);
+            controller.Health.Damaged += _ => GameAudio.Play("Hurt");
             PlayerWeapon = go.AddComponent<PlayerWeapon>();
             PlayerWeapon.SetWeaponVisual(visual);
             controller.Health.Died += () =>
             {
+                GameAudio.Play("Death");
                 levelMenu.SetOpen(false);
                 Time.timeScale = 0f;
                 PlayerDied?.Invoke();
