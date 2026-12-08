@@ -16,7 +16,7 @@ namespace PrehistoricRoguelike.Core
     public class GameBootstrap : MonoBehaviour
     {
         private const float KillHeight = -25f;
-        private static readonly Color BackgroundColor = new Color(0.55f, 0.72f, 0.78f);
+        private static readonly Color BackgroundColor = new Color(0.15f, 0.16f, 0.22f);
         private static readonly Color PlayerColor = new Color(0.85f, 0.6f, 0.35f);
 
         private Transform worldRoot;
@@ -37,11 +37,15 @@ namespace PrehistoricRoguelike.Core
         private RunData run;
         private int eraIndex;
         private Transform eraRoot;
+        private LevelBuilder level;
         private LevelUpMenu levelMenu;
         private bool advanceRequested;
 
         /// <summary>Текущая эпоха.</summary>
         public EraData CurrentEra => run.eras[eraIndex];
+        /// <summary>Подпись участка, в котором находится игрок.</summary>
+        public string RoomLabel => level == null || Player == null ? string.Empty :
+            level.RoomLabelAt(Player.transform.position.x);
         /// <summary>Здоровье текущего босса.</summary>
         public Health Boss { get; private set; }
         /// <summary>Финальный босс побеждён.</summary>
@@ -187,16 +191,16 @@ namespace PrehistoricRoguelike.Core
             EraData era = CurrentEra;
             eraRoot = new GameObject(era.displayName).transform;
             eraRoot.SetParent(worldRoot, false);
-            var builder = eraRoot.gameObject.AddComponent<LevelBuilder>();
+            level = eraRoot.gameObject.AddComponent<LevelBuilder>();
             var enemyMarkers = new List<Vector2>();
-            Vector2 spawn = builder.Build(era, enemyMarkers, out Vector2 bossPoint, out Vector2 exitPoint);
+            Vector2 spawn = level.Build(era, enemyMarkers, out Vector2 bossPoint, out Vector2 exitPoint);
 
             Player.Teleport(spawn);
             PlayerWeapon.ProjectileParent = eraRoot;
             for (int i = 0; i < enemyMarkers.Count; i++)
                 EnemyAgent.Spawn(eraRoot, enemyMarkers[i], era.enemies[i % era.enemies.Length], Player.Health);
 
-            LevelExit exit = builder.CreateExit(Player.transform, exitPoint);
+            LevelExit exit = level.CreateExit(Player.transform, exitPoint);
             exit.Entered += () => advanceRequested = true;
             Boss = EnemyAgent.Spawn(eraRoot, bossPoint, era.boss, Player.Health);
             Boss.Died += () =>
@@ -214,6 +218,12 @@ namespace PrehistoricRoguelike.Core
             cameraFollow.SetTarget(Player.transform, true);
         }
 
+        internal static void FitSprite(Transform visual, Sprite sprite, Vector2 size)
+        {
+            Vector3 bounds = sprite.bounds.size;
+            visual.localScale = new Vector3(size.x / bounds.x, size.y / bounds.y, 1f);
+        }
+
         private PlayerController SpawnPlayer(Vector2 position)
         {
             var go = new GameObject("Player") { tag = "Player" };
@@ -228,25 +238,17 @@ namespace PrehistoricRoguelike.Core
 
             var visual = new GameObject("Visual").transform;
             visual.SetParent(go.transform, false);
-            visual.localScale = new Vector3(0.8f, 1.6f, 1f);
             var bodyRenderer = visual.gameObject.AddComponent<SpriteRenderer>();
-            bodyRenderer.sprite = SpriteFactory.Square;
-            bodyRenderer.color = PlayerColor;
-
-            // Глаз показывает, куда смотрит персонаж
-            var eye = new GameObject("Eye").transform;
-            eye.SetParent(visual, false);
-            eye.localPosition = new Vector3(0.25f, 0.3f, 0f);
-            eye.localScale = new Vector3(0.2f, 0.1f, 1f);
-            var eyeRenderer = eye.gameObject.AddComponent<SpriteRenderer>();
-            eyeRenderer.sprite = SpriteFactory.Square;
-            eyeRenderer.color = Color.black;
-            eyeRenderer.sortingOrder = 1;
+            bodyRenderer.sprite = SpriteArt.Load("Gatherer", SpriteFactory.Square);
+            FitSprite(visual, bodyRenderer.sprite, new Vector2(1f, 1.62f));
+            bodyRenderer.color = bodyRenderer.sprite == SpriteFactory.Square ? PlayerColor : Color.white;
+            bodyRenderer.sortingOrder = 2;
 
             controller.SetVisual(visual);
             go.AddComponent<DamageFlash>().Init(bodyRenderer, controller.Health);
             PlayerAttributes = go.AddComponent<PlayerAttributes>();
             PlayerWeapon = go.AddComponent<PlayerWeapon>();
+            PlayerWeapon.SetWeaponVisual(visual);
             controller.Health.Died += () =>
             {
                 levelMenu.SetOpen(false);

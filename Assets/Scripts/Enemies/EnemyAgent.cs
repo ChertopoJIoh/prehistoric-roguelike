@@ -36,10 +36,11 @@ namespace PrehistoricRoguelike.Enemies
             Physics2D.IgnoreCollision(collider, player.GetComponent<Collider2D>());
             var visual = new GameObject("Visual");
             visual.transform.SetParent(enemy.transform, false);
-            visual.transform.localScale = new Vector3(config.size.x, config.size.y, 1f);
             agent.sprite = visual.AddComponent<SpriteRenderer>();
-            agent.sprite.sprite = SpriteFactory.Square;
-            agent.sprite.color = config.color;
+            agent.sprite.sprite = config.appearance != null ? config.appearance : SpriteFactory.Square;
+            GameBootstrap.FitSprite(visual.transform, agent.sprite.sprite, config.size);
+            agent.sprite.sortingOrder = 1;
+            agent.sprite.color = config.appearance != null ? Color.white : config.color;
             enemy.AddComponent<XpReward>().Init(agent.health, config.xp);
             agent.health.Died += () =>
             {
@@ -64,7 +65,8 @@ namespace PrehistoricRoguelike.Enemies
 
             var boss = data as BossData;
             bool enraged = boss != null && (float)health.Current / health.Max <= boss.enragedThreshold;
-            Color idleColor = enraged ? Color.magenta : data.color;
+            Color idleColor = enraged ? new Color(1f, 0.78f, 0.58f) :
+                data.appearance != null ? Color.white : data.color;
             float dt = Time.fixedDeltaTime;
             cooldown -= dt;
             if (stun > 0f)
@@ -77,6 +79,8 @@ namespace PrehistoricRoguelike.Enemies
             Vector2 origin = body.position;
             Vector2 destination = player.transform.position;
             Vector2 delta = destination - origin;
+            if (Mathf.Abs(delta.x) > 0.05f && windup <= 0f)
+                sprite.flipX = delta.x < 0f;
             float distance = delta.magnitude;
             if (windup > 0f)
             {

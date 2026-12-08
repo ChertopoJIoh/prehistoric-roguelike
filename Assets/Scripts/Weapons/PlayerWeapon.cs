@@ -13,16 +13,20 @@ namespace PrehistoricRoguelike.Weapons
     [RequireComponent(typeof(PlayerAttributes))]
     public class PlayerWeapon : MonoBehaviour
     {
-        private const float SwingVisibleTime = 0.1f;
+        private const float StrikeFrame = 0.44f;
+        private static readonly Vector3 RestPosition = new Vector3(0.35f, -0.07f, 0f);
 
         private readonly List<Collider2D> hits = new List<Collider2D>();
         private readonly HashSet<Health> damagedThisSwing = new HashSet<Health>();
 
         private PlayerController controller;
         private PlayerAttributes attributes;
-        private SpriteRenderer swingRenderer;
+        private SpriteRenderer equippedRenderer;
         private float cooldownTimer;
-        private float swingTimer;
+        private Transform playerVisual;
+        private float animationTime;
+        private float animationDuration;
+        private bool strikePending;
         internal Transform ProjectileParent { get; set; }
         private readonly TerrainSight sight = new TerrainSight();
         private readonly Dictionary<WeaponData, float> abilityReadyAt = new Dictionary<WeaponData, float>();
@@ -48,7 +52,6 @@ namespace PrehistoricRoguelike.Weapons
             controller.AttackRequested += TryAttack;
             controller.AbilityRequested += TryAbility;
 
-            CreateSwingVisual();
             Loadout = WeaponLibrary.LoadStarterWeapons();
             if (Loadout.Count > 0)
                 Equip(Loadout[0]);
@@ -67,12 +70,7 @@ namespace PrehistoricRoguelike.Weapons
             if (cooldownTimer > 0f)
                 cooldownTimer -= Time.deltaTime;
 
-            if (swingTimer > 0f)
-            {
-                swingTimer -= Time.deltaTime;
-                if (swingTimer <= 0f)
-                    swingRenderer.enabled = false;
-            }
+            UpdateAttackMotion();
 
             if (Time.timeScale > 0f && !controller.Health.IsDead)
             {
@@ -89,25 +87,45 @@ namespace PrehistoricRoguelike.Weapons
         {
             if (weapon == null || weapon == Current)
                 return;
+            ResetAttackMotion();
             Current = weapon;
             cooldownTimer = 0f;
+            UpdateWeaponVisual();
             WeaponChanged?.Invoke(weapon);
+        }
+
+        internal void SetWeaponVisual(Transform playerVisual)
+        {
+            this.playerVisual = playerVisual;
+            var held = new GameObject("Equipped Weapon");
+            held.transform.SetParent(playerVisual, false);
+            held.transform.localPosition = RestPosition;
+            equippedRenderer = held.AddComponent<SpriteRenderer>();
+            equippedRenderer.sortingOrder = 3;
+            UpdateWeaponVisual();
+        }
+
+        private void UpdateWeaponVisual()
+        {
+            if (equippedRenderer != null)
+                equippedRenderer.sprite = Current != null ? Current.appearance : null;
         }
 
         private void TryAttack()
         {
-            if (Current == null || cooldownTimer > 0f || controller.IsRolling || controller.Health.IsDead)
+            if (Current == null || cooldownTimer > 0f || animationDuration > 0f ||
+                controller.IsRolling || controller.Health.IsDead || Time.timeScale == 0f)
                 return;
 
-            cooldownTimer = Current.attackCooldown / attributes.AttackSpeedMultiplier;
-            var offset = new Vector2(controller.Facing * Current.hitboxOffset, 0.1f);
-            ShowSwing(offset, Current.hitboxSize);
-            HitArea(transform.position, offset, Current.hitboxSize, CurrentDamage, Current.knockback, 0f);
+            float speed = attributes.AttackSpeedMultiplier;
+            cooldownTimer = Current.attackCooldown / speed;
+            float duration = Current.ability == AbilityKind.PiercingDash ? 0.24f : 0.32f;
+            BeginAttackMotion(duration / speed, true);
         }
 
         private void TryAbility()
         {
-            if (Current == null || Current.ability == AbilityKind.None || AbilityRemaining > 0f ||
+            if (Current == null || Current.ability == AbilityKind.None || AbilityRemaining > 0f || animationDuration > 0f ||
                 controller.IsRolling || controller.Health.IsDead || Time.timeScale == 0f)
                 return;
 
@@ -116,23 +134,22 @@ namespace PrehistoricRoguelike.Weapons
                 attributes.Get(AttributeType.Intelligence), 0f, 0);
             Vector2 origin = transform.position;
             Vector2 direction = Vector2.right * controller.Facing;
+            BeginAttackMotion(0.33f, false);
             switch (Current.ability)
             {
                 case AbilityKind.StunArea:
-                    ShowSwing(Vector2.zero, Current.abilityArea);
                     HitArea(origin, Vector2.zero, Current.abilityArea, damage, 0f, Current.stunDuration);
                     break;
                 case AbilityKind.PiercingDash:
                     float distance = Dash(direction, Current.dashDistance);
                     Vector2 area = new Vector2(distance + Current.abilityArea.x, Current.abilityArea.y);
                     Vector2 center = direction * (distance + Current.abilityArea.x) * 0.5f;
-                    ShowSwing(center - direction * distance, area);
                     HitArea(origin, center, area, damage, Current.knockback, 0f);
                     break;
                 case AbilityKind.Fireball:
                     Projectile.Spawn(ProjectileParent != null ? ProjectileParent : transform.parent, origin, direction, controller.Health, null, damage,
                         Current.projectileRadius, Current.projectileSpeed, Current.projectileRange,
-                        new Color(1f, 0.43f, 0.12f));
+                        Color.white, SpriteArt.Load("Fire", SpriteFactory.Circle));
                     break;
             }
         }
@@ -183,26 +200,91 @@ namespace PrehistoricRoguelike.Weapons
             }
         }
 
-        private void CreateSwingVisual()
+        private void BeginAttackMotion(float duration, bool applyDamageAtStrike)
         {
-            var swing = new GameObject("Swing");
-            swing.transform.SetParent(transform, false);
-            swingRenderer = swing.AddComponent<SpriteRenderer>();
-            swingRenderer.sprite = SpriteFactory.Square;
-            swingRenderer.sortingOrder = 2;
-            swingRenderer.enabled = false;
+            animationDuration = duration;
+            strikePending = applyDamageAtStrike;
+            animationTime = applyDamageAtStrike ? 0f : duration * StrikeFrame;
+            ApplyAttackPose(animationTime / animationDuration);
         }
 
-        private void ShowSwing(Vector2 localCenter, Vector2 size)
+        private void UpdateAttackMotion()
         {
-            Transform swing = swingRenderer.transform;
-            swing.localPosition = localCenter;
-            swing.localScale = new Vector3(size.x, size.y, 1f);
-            Color color = Current.color;
-            color.a = 0.5f;
-            swingRenderer.color = color;
-            swingRenderer.enabled = true;
-            swingTimer = SwingVisibleTime;
+            if (animationDuration <= 0f)
+                return;
+
+            if (controller.IsRolling || controller.Health.IsDead)
+            {
+                ResetAttackMotion();
+                return;
+            }
+
+            animationTime += Time.deltaTime;
+            float progress = Mathf.Clamp01(animationTime / animationDuration);
+            ApplyAttackPose(progress);
+            if (strikePending && progress >= StrikeFrame)
+            {
+                strikePending = false;
+                var offset = new Vector2(controller.Facing * Current.hitboxOffset, 0.1f);
+                HitArea(transform.position, offset, Current.hitboxSize, CurrentDamage, Current.knockback, 0f);
+            }
+
+            if (progress >= 1f)
+                ResetAttackMotion();
+        }
+
+        private void ApplyAttackPose(float progress)
+        {
+            if (equippedRenderer == null)
+                return;
+
+            bool thrust = Current.ability == AbilityKind.PiercingDash;
+            bool staff = Current.ability == AbilityKind.Fireball;
+            var windup = new Vector3(thrust ? 0.1f : 0.18f, thrust ? -0.07f : 0.38f, 0f);
+            var contact = new Vector3(thrust ? 0.95f : 0.67f, thrust ? -0.03f : 0.03f, 0f);
+            float windupAngle = thrust ? 6f : staff ? 65f : 105f;
+            float contactAngle = thrust ? -7f : staff ? -30f : -52f;
+            const float windupEnd = 0.28f;
+
+            Vector3 position;
+            float angle;
+            if (progress < windupEnd)
+            {
+                float t = Mathf.SmoothStep(0f, 1f, progress / windupEnd);
+                position = Vector3.Lerp(RestPosition, windup, t);
+                angle = Mathf.Lerp(0f, windupAngle, t);
+            }
+            else if (progress < StrikeFrame)
+            {
+                float t = Mathf.InverseLerp(windupEnd, StrikeFrame, progress);
+                position = Vector3.Lerp(windup, contact, t);
+                angle = Mathf.Lerp(windupAngle, contactAngle, t);
+            }
+            else
+            {
+                float t = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(StrikeFrame, 1f, progress));
+                position = Vector3.Lerp(contact, RestPosition, t);
+                angle = Mathf.Lerp(contactAngle, 0f, t);
+            }
+
+            Transform held = equippedRenderer.transform;
+            held.localPosition = position;
+            held.localRotation = Quaternion.Euler(0f, 0f, angle);
+            playerVisual.localRotation = Quaternion.Euler(0f, 0f,
+                -controller.Facing * 12f * Mathf.Sin(progress * Mathf.PI));
+        }
+
+        private void ResetAttackMotion()
+        {
+            animationTime = 0f;
+            animationDuration = 0f;
+            strikePending = false;
+            if (equippedRenderer != null)
+            {
+                equippedRenderer.transform.localPosition = RestPosition;
+                equippedRenderer.transform.localRotation = Quaternion.identity;
+                playerVisual.localRotation = Quaternion.identity;
+            }
         }
     }
 }

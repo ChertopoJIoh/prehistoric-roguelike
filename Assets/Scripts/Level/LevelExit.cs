@@ -22,7 +22,7 @@ namespace PrehistoricRoguelike.Level
 
         internal void Unlock()
         {
-            marker.color = Color.green;
+            marker.color = Color.white;
             trigger.enabled = true;
         }
 

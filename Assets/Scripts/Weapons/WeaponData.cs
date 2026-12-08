@@ -44,6 +44,8 @@ namespace PrehistoricRoguelike.Weapons
 
         [Header("Вид")]
         public Color color = Color.white;
+        /// <summary>Спрайт оружия в руке игрока.</summary>
+        public Sprite appearance;
 
         /// <summary>Строка вида «Сила 10%, Ловкость 3%» для интерфейса.</summary>
         public string ScalingText()

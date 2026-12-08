@@ -32,5 +32,7 @@ namespace PrehistoricRoguelike.Enemies
         public Vector2 size = new Vector2(0.85f, 1.35f);
         /// <summary>Основной цвет спрайта.</summary>
         public Color color = Color.red;
+        /// <summary>Спрайт противника.</summary>
+        public Sprite appearance;
     }
 }

@@ -18,14 +18,17 @@ namespace PrehistoricRoguelike.Combat
         private float remaining;
 
         internal static void Spawn(Transform parent, Vector2 position, Vector2 heading, Health source,
-            Health target, int damage, float radius, float speed, float range, Color color)
+            Health target, int damage, float radius, float speed, float range, Color color, Sprite appearance = null)
         {
             var shot = new GameObject("Projectile");
             shot.transform.SetParent(parent, false);
             shot.transform.position = position;
-            shot.transform.localScale = Vector3.one * (radius * 2f);
             var visual = shot.AddComponent<SpriteRenderer>();
-            visual.sprite = SpriteFactory.Circle;
+            bool stone = appearance == null;
+            visual.sprite = stone ? SpriteArt.Load("Stone", SpriteFactory.Circle) : appearance;
+            GameBootstrap.FitSprite(shot.transform, visual.sprite,
+                new Vector2(radius * (stone ? 2f : 4f), radius * 2f));
+            visual.flipX = heading.x < 0f;
             visual.color = color;
             visual.sortingOrder = 3;
             var projectile = shot.AddComponent<Projectile>();

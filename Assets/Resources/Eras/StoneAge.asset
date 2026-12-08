@@ -19,10 +19,13 @@ MonoBehaviour:
   - {fileID: 4900000, guid: 67dac6e34bd940a69a00000000000008, type: 3}
   - {fileID: 4900000, guid: 67dac6e34bd940a69a00000000000009, type: 3}
   - {fileID: 4900000, guid: 67dac6e34bd940a69a0000000000000a, type: 3}
+  - {fileID: 4900000, guid: eaf0baf678d34761aa31c0edc67c7c72, type: 3}
+  - {fileID: 4900000, guid: 1fc9ac7e75dc42e5ad174415ff539d21, type: 3}
+  - {fileID: 4900000, guid: 27b34955edf8451aa3d11290404775ea, type: 3}
   bossRoom: {fileID: 4900000, guid: 67dac6e34bd940a69a0000000000000b, type: 3}
   enemies:
   - {fileID: 11400000, guid: 67dac6e34bd940a69a0000000000000c, type: 2}
   - {fileID: 11400000, guid: 67dac6e34bd940a69a0000000000000d, type: 2}
   boss: {fileID: 11400000, guid: 67dac6e34bd940a69a0000000000000e, type: 2}
-  combatRoomCount: 3
+  combatRoomCount: 5
   wallColor: {r: 0.36, g: 0.27, b: 0.2, a: 1}

@@ -23,7 +23,8 @@ namespace PrehistoricRoguelike.UI
                 return;
 
             DrawPopups();
-            GUI.Label(new Rect(Screen.width - 290, 20, 270, 26), game.CurrentEra.displayName, labelStyle);
+            GUI.Label(new Rect(Screen.width - 235, 20, 215, 26), game.CurrentEra.displayName, labelStyle);
+            GUI.Label(new Rect(Screen.width - 235, 48, 215, 24), game.RoomLabel, smallStyle);
             if (game.Boss != null && !game.Boss.IsDead &&
                 Mathf.Abs(game.Player.transform.position.x - game.Boss.transform.position.x) < game.CurrentEra.boss.detectionRange)
             {
