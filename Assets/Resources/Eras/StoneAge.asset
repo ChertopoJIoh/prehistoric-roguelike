@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67dac6e34bd940a69a00000000000001, type: 3}
+  m_Name: StoneAge
+  m_EditorClassIdentifier: 
+  displayName: Каменный век
+  startRoom: {fileID: 4900000, guid: 67dac6e34bd940a69a00000000000006, type: 3}
+  combatRooms:
+  - {fileID: 4900000, guid: 67dac6e34bd940a69a00000000000007, type: 3}
+  - {fileID: 4900000, guid: 67dac6e34bd940a69a00000000000008, type: 3}
+  - {fileID: 4900000, guid: 67dac6e34bd940a69a00000000000009, type: 3}
+  - {fileID: 4900000, guid: 67dac6e34bd940a69a0000000000000a, type: 3}
+  bossRoom: {fileID: 4900000, guid: 67dac6e34bd940a69a0000000000000b, type: 3}
+  enemies:
+  - {fileID: 11400000, guid: 67dac6e34bd940a69a0000000000000c, type: 2}
+  - {fileID: 11400000, guid: 67dac6e34bd940a69a0000000000000d, type: 2}
+  boss: {fileID: 11400000, guid: 67dac6e34bd940a69a0000000000000e, type: 2}
+  combatRoomCount: 3
+  wallColor: {r: 0.36, g: 0.27, b: 0.2, a: 1}

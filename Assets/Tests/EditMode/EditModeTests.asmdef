@@ -1,0 +1,12 @@
+{
+  "name": "PrehistoricRoguelike.EditModeTests",
+  "references": [
+    "PrehistoricRoguelike"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

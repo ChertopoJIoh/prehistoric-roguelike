@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: faccbfe22aeb46045b3d46aa12849d0c, type: 3}
+  m_Name: BoneStaff
+  m_EditorClassIdentifier: 
+  displayName: Костяной посох
+  description: Магическое оружие.
+  sortOrder: 2
+  baseDamage: 7
+  primaryAttribute: 2
+  primaryScaling: 0.12
+  hasSecondaryAttribute: 0
+  secondaryAttribute: 0
+  secondaryScaling: 0
+  attackCooldown: 0.5
+  hitboxSize: {x: 1.4, y: 1.4}
+  hitboxOffset: 1
+  knockback: 2
+  abilityName: Огненный шар
+  abilityCooldown: 3
+  ability: 3
+  abilityDamage: 24
+  intelligenceScaling: 0.12
+  abilityArea: {x: 1.3, y: 1.5}
+  stunDuration: 1.2
+  dashDistance: 3.4
+  projectileSpeed: 11
+  projectileRadius: 0.25
+  projectileRange: 11
+  color: {r: 0.9, g: 0.9, b: 0.85, a: 1}
