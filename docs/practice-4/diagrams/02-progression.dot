@@ -1,0 +1,26 @@
+digraph UML {
+ graph [bgcolor="white", rankdir=TB, pad=0.25, nodesep=0.48, ranksep=0.85, splines=polyline];
+ node [shape=plain,fontname="DejaVu Sans",fontsize=11];
+ edge [fontname="DejaVu Sans",fontsize=9,color="#52677b",fontcolor="#31475b",arrowsize=0.8];
+Attr [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#65798c"><TR><TD BGCOLOR="#e1ecf5" ALIGN="CENTER"><B>«interface» IAttributeSource</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#f9fbfd">+ Get(type: AttributeType): int</TD></TR></TABLE>>];
+Player [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#65798c"><TR><TD BGCOLOR="#e1ecf5" ALIGN="CENTER"><B>PlayerAttributes</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#f9fbfd">+ Level: int<BR ALIGN="LEFT"/>+ Xp: int<BR ALIGN="LEFT"/>+ UnspentPoints: int<BR ALIGN="LEFT"/>+ AttackSpeedMultiplier: float<BR ALIGN="LEFT"/>+ AbilityCooldownMultiplier: float</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#f9fbfd">+ AddXp(amount: int)<BR ALIGN="LEFT"/>+ Get(type): int<BR ALIGN="LEFT"/>+ TrySpendPoint(type): bool<BR ALIGN="LEFT"/>~ TrySpendUpgradePoint(): bool<BR ALIGN="LEFT"/>+ LeveledUp, Changed: events</TD></TR></TABLE>>];
+Progress [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#65798c"><TR><TD BGCOLOR="#e1ecf5" ALIGN="CENTER"><B>LevelProgression</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#f9fbfd">− strength: int<BR ALIGN="LEFT"/>− agility: int<BR ALIGN="LEFT"/>− intelligence: int<BR ALIGN="LEFT"/>+ Level, Xp, UnspentPoints: int<BR ALIGN="LEFT"/>+ XpToNextLevel: int</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#f9fbfd">+ XpForLevel(level: int): int<BR ALIGN="LEFT"/>+ AddXp(amount: int)<BR ALIGN="LEFT"/>+ Get(type): int<BR ALIGN="LEFT"/>+ TrySpendPoint(type): bool<BR ALIGN="LEFT"/>+ TrySpendUpgradePoint(): bool<BR ALIGN="LEFT"/>+ LeveledUp: event</TD></TR></TABLE>>];
+Evo [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#65798c"><TR><TD BGCOLOR="#e1ecf5" ALIGN="CENTER"><B>PlayerEvolution</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#f9fbfd">~ Current: EvolutionStage<BR ALIGN="LEFT"/>~ StageIndex: int</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#f9fbfd">~ Init(stats, renderer)<BR ALIGN="LEFT"/>− OnLeveledUp(level: int)<BR ALIGN="LEFT"/>− UpdateStage(level: int)</TD></TR></TABLE>>];
+Stage [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#65798c"><TR><TD BGCOLOR="#e1ecf5" ALIGN="CENTER"><B>EvolutionStage</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#f9fbfd">+ requiredLevel: int</TD></TR></TABLE>>];
+XP [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#65798c"><TR><TD BGCOLOR="#e1ecf5" ALIGN="CENTER"><B>XpReward</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#f9fbfd">− amount: int</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#f9fbfd">+ Init(target: Health, xp: int)<BR ALIGN="LEFT"/>− Grant()</TD></TR></TABLE>>];
+Health [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#65798c"><TR><TD BGCOLOR="#e1ecf5" ALIGN="CENTER"><B>Health</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#f9fbfd">+ IsDead: bool</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#f9fbfd">+ SetMax(value: int, fill: bool)<BR ALIGN="LEFT"/>+ Heal(amount: int)<BR ALIGN="LEFT"/>+ Died: event</TD></TR></TABLE>>];
+Game [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#65798c"><TR><TD BGCOLOR="#e1ecf5" ALIGN="CENTER"><B>GameBootstrap</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#f9fbfd">+ PlayerAttributes: PlayerAttributes</TD></TR></TABLE>>];
+Player -> Attr [arrowhead=empty,style=dashed, label="реализует"];
+Progress -> Attr [arrowhead=empty,style=dashed, label="реализует"];
+Player -> Progress [dir=both,arrowtail=diamond,arrowhead=none, label="1"];
+Player -> Health [arrowhead=vee, label="параметры"];
+Evo -> Player [arrowhead=vee, label="подписка"];
+Evo -> Stage [arrowhead=vee, label="0..*"];
+XP -> Health [arrowhead=vee, label="Died"];
+XP -> Game [arrowhead=vee,style=dashed, label="Instance"];
+Game -> Player [arrowhead=vee, label="ссылка"];
+XP -> Player [arrowhead=vee,style=dashed, label="AddXp"];
+{rank=same; XP; Evo; Game;}
+{rank=same; Player; Stage;}
+{rank=same; Progress; Health;}
+}

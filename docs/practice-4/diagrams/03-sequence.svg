@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1150" viewBox="0 0 1600 1150" font-family="DejaVu Sans, Arial, sans-serif" role="img" aria-label="Последовательность ближней атаки, смерти врага и получения опыта">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 z" fill="#52677b"/></marker></defs>
+<rect width="1600" height="1150" fill="white"/>
+<text x="22" y="31" text-anchor="start" font-size="21" font-weight="bold" fill="#25354a">Сценарий: ближняя атака → смерть врага → опыт</text>
+<rect x="16" y="48" width="182" height="36" rx="5" fill="#e1ecf5" stroke="#65798c"/>
+<text x="107" y="71" text-anchor="middle" font-size="13" font-weight="bold" fill="#25354a">Игрок</text>
+<path d="M107 84 L107 1124" fill="none" stroke="#52677b" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="214" y="48" width="182" height="36" rx="5" fill="#e1ecf5" stroke="#65798c"/>
+<text x="305" y="71" text-anchor="middle" font-size="13" font-weight="bold" fill="#25354a">PlayerController</text>
+<path d="M305 84 L305 1124" fill="none" stroke="#52677b" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="412" y="48" width="182" height="36" rx="5" fill="#e1ecf5" stroke="#65798c"/>
+<text x="503" y="71" text-anchor="middle" font-size="13" font-weight="bold" fill="#25354a">PlayerWeapon</text>
+<path d="M503 84 L503 1124" fill="none" stroke="#52677b" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="610" y="48" width="182" height="36" rx="5" fill="#e1ecf5" stroke="#65798c"/>
+<text x="701" y="71" text-anchor="middle" font-size="13" font-weight="bold" fill="#25354a">Health (враг)</text>
+<path d="M701 84 L701 1124" fill="none" stroke="#52677b" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="808" y="48" width="182" height="36" rx="5" fill="#e1ecf5" stroke="#65798c"/>
+<text x="899" y="71" text-anchor="middle" font-size="13" font-weight="bold" fill="#25354a">XpReward</text>
+<path d="M899 84 L899 1124" fill="none" stroke="#52677b" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="1006" y="48" width="182" height="36" rx="5" fill="#e1ecf5" stroke="#65798c"/>
+<text x="1097" y="71" text-anchor="middle" font-size="13" font-weight="bold" fill="#25354a">PlayerAttributes</text>
+<path d="M1097 84 L1097 1124" fill="none" stroke="#52677b" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="1204" y="48" width="182" height="36" rx="5" fill="#e1ecf5" stroke="#65798c"/>
+<text x="1295" y="71" text-anchor="middle" font-size="13" font-weight="bold" fill="#25354a">LevelProgression</text>
+<path d="M1295 84 L1295 1124" fill="none" stroke="#52677b" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="1402" y="48" width="182" height="36" rx="5" fill="#e1ecf5" stroke="#65798c"/>
+<text x="1493" y="71" text-anchor="middle" font-size="13" font-weight="bold" fill="#25354a">PlayerEvolution</text>
+<path d="M1493 84 L1493 1124" fill="none" stroke="#52677b" stroke-width="1.5" stroke-dasharray="6 5"/>
+<path d="M107 118 L305 118" fill="none" stroke="#52677b" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="206.0" y="110" text-anchor="middle" font-size="12" font-weight="normal" fill="#25354a">ЛКМ</text>
+<path d="M305 154 L503 154" fill="none" stroke="#52677b" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="404.0" y="146" text-anchor="middle" font-size="12" font-weight="normal" fill="#25354a">AttackRequested → TryAttack()</text>
+<rect x="419" y="177" width="1160" height="936" rx="5" fill="none" stroke="#8296a7" stroke-width="1.2"/>
+<rect x="419" y="177" width="490" height="22" rx="3" fill="#e1ecf5"/>
+<text x="429" y="192" text-anchor="start" font-size="12" font-weight="bold" fill="#25354a">alt  атака разрешена, ближнее оружие</text>
+<path d="M503 224 h57 v20 h-57" fill="none" stroke="#52677b" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="512" y="217" text-anchor="start" font-size="12" font-weight="normal" fill="#25354a">BeginAttackMotion()</text>
+<rect x="22" y="249" width="1556" height="28" rx="4" fill="#eef4f7"/>
+<text x="36" y="268" text-anchor="start" font-size="13" font-weight="bold" fill="#31546b">На кадре удара, если атака не прервана: PerformBasicAttack() → ApplyHits(); цель допустима и достижима.</text>
+<path d="M503 308 L701 308" fill="none" stroke="#52677b" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="602.0" y="300" text-anchor="middle" font-size="12" font-weight="normal" fill="#25354a">TakeDamage(damage)</text>
+<rect x="620" y="332" width="945" height="70" rx="5" fill="none" stroke="#8296a7" stroke-width="1.2"/>
+<rect x="620" y="332" width="490" height="22" rx="3" fill="#e1ecf5"/>
+<text x="630" y="347" text-anchor="start" font-size="12" font-weight="bold" fill="#25354a">alt  урон отклонён</text>
+<path d="M701 382 L503 382" fill="none" stroke="#52677b" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<text x="602.0" y="374" text-anchor="middle" font-size="12" font-weight="normal" fill="#25354a">false</text>
+<rect x="620" y="415" width="945" height="672" rx="5" fill="none" stroke="#8296a7" stroke-width="1.2"/>
+<rect x="620" y="415" width="490" height="22" rx="3" fill="#e1ecf5"/>
+<text x="630" y="430" text-anchor="start" font-size="12" font-weight="bold" fill="#25354a">else  урон принят</text>
+<path d="M701 459 h57 v20 h-57" fill="none" stroke="#52677b" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="710" y="452" text-anchor="start" font-size="12" font-weight="normal" fill="#25354a">Current = max(0, Current − amount)</text>
+<path d="M701 501 h57 v20 h-57" fill="none" stroke="#52677b" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="710" y="494" text-anchor="start" font-size="12" font-weight="normal" fill="#25354a">Damaged, Changed</text>
+<rect x="642" y="530" width="902" height="464" rx="5" fill="none" stroke="#8296a7" stroke-width="1.2"/>
+<rect x="642" y="530" width="490" height="22" rx="3" fill="#e1ecf5"/>
+<text x="652" y="545" text-anchor="start" font-size="12" font-weight="bold" fill="#25354a">alt  Current == 0</text>
+<path d="M701 573 h57 v20 h-57" fill="none" stroke="#52677b" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="710" y="566" text-anchor="start" font-size="12" font-weight="normal" fill="#25354a">Die(): IsDead = true</text>
+<path d="M701 611 L899 611" fill="none" stroke="#52677b" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="800.0" y="603" text-anchor="middle" font-size="12" font-weight="normal" fill="#25354a">Died → Grant()</text>
+<rect x="815" y="632" width="715" height="346" rx="5" fill="none" stroke="#8296a7" stroke-width="1.2"/>
+<rect x="815" y="632" width="490" height="22" rx="3" fill="#e1ecf5"/>
+<text x="825" y="647" text-anchor="start" font-size="12" font-weight="bold" fill="#25354a">opt  GameBootstrap и PlayerAttributes существуют</text>
+<path d="M899 670 L1097 670" fill="none" stroke="#52677b" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="998.0" y="662" text-anchor="middle" font-size="12" font-weight="normal" fill="#25354a">AddXp(amount)</text>
+<rect x="1010" y="690" width="507" height="246" rx="5" fill="none" stroke="#8296a7" stroke-width="1.2"/>
+<rect x="1010" y="690" width="490" height="22" rx="3" fill="#e1ecf5"/>
+<text x="1020" y="705" text-anchor="start" font-size="12" font-weight="bold" fill="#25354a">opt  герой жив, amount &gt; 0</text>
+<path d="M1097 728 L1295 728" fill="none" stroke="#52677b" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="1196.0" y="720" text-anchor="middle" font-size="12" font-weight="normal" fill="#25354a">AddXp(amount)</text>
+<rect x="1210" y="747" width="291" height="130" rx="5" fill="none" stroke="#8296a7" stroke-width="1.2"/>
+<rect x="1210" y="747" width="291" height="22" rx="3" fill="#e1ecf5"/>
+<text x="1220" y="762" text-anchor="start" font-size="12" font-weight="bold" fill="#25354a">loop  порог XP достигнут</text>
+<path d="M1295 788 h57 v20 h-57" fill="none" stroke="#52677b" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="1304" y="781" text-anchor="start" font-size="12" font-weight="normal" fill="#25354a">Level++, UnspentPoints++</text>
+<path d="M1295 821 L1097 821" fill="none" stroke="#52677b" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="1196.0" y="813" text-anchor="middle" font-size="12" font-weight="normal" fill="#25354a">LeveledUp(level)</text>
+<path d="M1097 853 L1493 853" fill="none" stroke="#52677b" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="1295.0" y="845" text-anchor="middle" font-size="12" font-weight="normal" fill="#25354a">LeveledUp → OnLeveledUp() → UpdateStage()</text>
+<path d="M1295 898 L1097 898" fill="none" stroke="#52677b" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<text x="1196.0" y="890" text-anchor="middle" font-size="12" font-weight="normal" fill="#25354a">Остаток XP сохранён</text>
+<path d="M1097 924 h57 v20 h-57" fill="none" stroke="#52677b" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="1106" y="917" text-anchor="start" font-size="12" font-weight="normal" fill="#25354a">Changed</text>
+<path d="M899 954 h57 v20 h-57" fill="none" stroke="#52677b" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="908" y="947" text-anchor="start" font-size="12" font-weight="normal" fill="#25354a">DamagePopups.Spawn(+XP)</text>
+<rect x="22" y="998" width="1556" height="28" rx="4" fill="#eef4f7"/>
+<text x="36" y="1017" text-anchor="start" font-size="13" font-weight="bold" fill="#31546b">Если цель выжила: при необходимости Health включает таймер защиты. Другие подписчики Died обработаны синхронно.</text>
+<path d="M701 1054 L503 1054" fill="none" stroke="#52677b" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<text x="602.0" y="1046" text-anchor="middle" font-size="12" font-weight="normal" fill="#25354a">true</text>
+<path d="M503 1085 h57 v20 h-57" fill="none" stroke="#52677b" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="512" y="1078" text-anchor="start" font-size="12" font-weight="normal" fill="#25354a">Эффекты попадания</text>
+<text x="22" y="1130" text-anchor="start" font-size="12" font-weight="normal" fill="#52677b">Если атака недоступна, она не запускается. Не показаны дальнобойная ветка и другие цели цикла ApplyHits.</text>
+</svg>

@@ -1,0 +1,24 @@
+digraph UML {
+ graph [bgcolor="white", rankdir=TB, pad=0.25, nodesep=0.48, ranksep=0.85, splines=polyline];
+ node [shape=plain,fontname="DejaVu Sans",fontsize=11];
+ edge [fontname="DejaVu Sans",fontsize=9,color="#52677b",fontcolor="#31475b",arrowsize=0.8];
+Controller [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#65798c"><TR><TD BGCOLOR="#e1ecf5" ALIGN="CENTER"><B>PlayerController</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#f9fbfd">+ Health: Health<BR ALIGN="LEFT"/>+ IsRolling: bool</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#f9fbfd">+ AttackRequested: event<BR ALIGN="LEFT"/>+ AbilityRequested: event</TD></TR></TABLE>>];
+Weapon [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#65798c"><TR><TD BGCOLOR="#e1ecf5" ALIGN="CENTER"><B>PlayerWeapon</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#f9fbfd">+ Current: WeaponData<BR ALIGN="LEFT"/>+ CurrentDamage: int</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#f9fbfd">+ Equip(weapon: WeaponData)<BR ALIGN="LEFT"/>~ DamageFor(weapon): int<BR ALIGN="LEFT"/>− TryAttack()<BR ALIGN="LEFT"/>− PerformBasicAttack()<BR ALIGN="LEFT"/>− ApplyHits(…)</TD></TR></TABLE>>];
+Data [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#65798c"><TR><TD BGCOLOR="#e1ecf5" ALIGN="CENTER"><B>WeaponData</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#f9fbfd">+ baseDamage: float<BR ALIGN="LEFT"/>+ primaryAttribute: AttributeType<BR ALIGN="LEFT"/>+ primaryScaling: float<BR ALIGN="LEFT"/>+ hasSecondaryAttribute: bool<BR ALIGN="LEFT"/>+ secondaryAttribute: AttributeType<BR ALIGN="LEFT"/>+ secondaryScaling: float<BR ALIGN="LEFT"/>+ attackProjectileSpeed: float</TD></TR></TABLE>>];
+Calc [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#65798c"><TR><TD BGCOLOR="#e1ecf5" ALIGN="CENTER"><B>DamageCalculator «static»</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#f9fbfd">+ Compute(baseDamage, k1, a1, k2, a2): int<BR ALIGN="LEFT"/>+ Compute(weapon, attributes, multiplier): int</TD></TR></TABLE>>];
+Attr [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#65798c"><TR><TD BGCOLOR="#e1ecf5" ALIGN="CENTER"><B>«interface» IAttributeSource</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#f9fbfd">+ Get(type: AttributeType): int</TD></TR></TABLE>>];
+Health [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#65798c"><TR><TD BGCOLOR="#e1ecf5" ALIGN="CENTER"><B>Health</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#f9fbfd">− maxHealth: int<BR ALIGN="LEFT"/>− invulnerableLocks: int<BR ALIGN="LEFT"/>− invulnerableTimer: float<BR ALIGN="LEFT"/>+ Current: int<BR ALIGN="LEFT"/>+ IsDead: bool<BR ALIGN="LEFT"/>+ IsInvulnerable: bool</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#f9fbfd">+ TakeDamage(amount: int): bool<BR ALIGN="LEFT"/>+ Heal(amount: int)<BR ALIGN="LEFT"/>+ Kill()<BR ALIGN="LEFT"/>+ Revive()<BR ALIGN="LEFT"/>+ Died: event</TD></TR></TABLE>>];
+Enemy [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#65798c"><TR><TD BGCOLOR="#e1ecf5" ALIGN="CENTER"><B>EnemyAgent</B></TD></TR></TABLE>>];
+Sight [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#65798c"><TR><TD BGCOLOR="#e1ecf5" ALIGN="CENTER"><B>TerrainSight</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#f9fbfd">+ CanReach(…): bool</TD></TR></TABLE>>];
+Weapon -> Controller [arrowhead=vee, label="подписка"];
+Weapon -> Data [arrowhead=vee, label="экипирует"];
+Weapon -> Calc [arrowhead=vee,style=dashed, label="рассчитывает"];
+Weapon -> Health [arrowhead=vee,style=dashed, label="урон"];
+Weapon -> Sight [arrowhead=vee, label="достижимость"];
+Calc -> Data [arrowhead=vee,style=dashed, label="читает"];
+Calc -> Attr [arrowhead=vee,style=dashed, label="читает"];
+Controller -> Health [arrowhead=vee, label="ссылка"];
+Enemy -> Health [arrowhead=vee, label="свой / цели"];
+{rank=same; Weapon; Enemy;}
+{rank=same; Data; Calc; Controller; Sight;}
+}

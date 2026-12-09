@@ -1,0 +1,49 @@
+digraph Activity {
+graph [rankdir=TB,bgcolor="white",pad=0.25,nodesep=0.3,ranksep=0.46,splines=polyline,labelloc=t];
+node [shape=box,style="rounded,filled",fillcolor="#f4f8fc",color="#52677b",fontname="DejaVu Sans",fontsize=10,margin="0.13,0.10"];
+edge [fontname="DejaVu Sans",fontsize=9,color="#52677b",fontcolor="#31475b",arrowsize=0.72];
+start [shape=circle,label="",width=0.19,height=0.19,fixedsize=true,style=filled,fillcolor="#25354a",color="#25354a"];
+end [shape=doublecircle,label="",width=0.23,height=0.23,fixedsize=true,style=filled,fillcolor="#25354a",color="#25354a"];
+click [label="Игрок нажимает ЛКМ"];
+ready [shape=diamond,label="Атака разрешена?",style=filled,fillcolor="#fff3d8"];
+motion [label="Начать анимацию атаки"];
+strike [shape=diamond,label="Кадр удара достигнут
+без прерывания?",style=filled,fillcolor="#fff3d8"];
+target [shape=diamond,label="Цель допустима
+и достижима?",style=filled,fillcolor="#fff3d8"];
+accept [shape=diamond,label="Цель жива, урон > 0,
+нет неуязвимости?",style=filled,fillcolor="#fff3d8"];
+reject [label="Пропустить цель / false"];
+hp [label="Уменьшить HP;
+Damaged, Changed"];
+dead [shape=diamond,label="HP = 0?",style=filled,fillcolor="#fff3d8"];
+inv [label="При необходимости
+включить таймер защиты"];
+die [label="IsDead = true; Died"];
+context [shape=diamond,label="GameBootstrap и
+PlayerAttributes существуют?",style=filled,fillcolor="#fff3d8"];
+xp [shape=diamond,label="Герой жив
+и награда > 0?",style=filled,fillcolor="#fff3d8"];
+add [label="Добавить XP к остатку"];
+threshold [shape=diamond,label="XP достиг порога?",style=filled,fillcolor="#fff3d8"];
+level [label="Вычесть порог;
+уровень +1, очко +1"];
+evo [label="LeveledUp; обновить
+стадию и эффект"];
+changed [label="Сохранить остаток XP; Changed"];
+popup [label="Показать +XP"];
+other [label="Продолжить обработку Died"];
+success [label="Вернуть true; эффекты попадания"];
+start -> click -> ready;
+ready -> motion [label="да"]; ready -> end [label="нет",minlen=4];
+motion -> strike;
+strike -> target [label="да"]; strike -> end [label=" отменена",minlen=3];
+target -> accept [label="да"]; target -> end [label="нет",minlen=2];
+accept -> hp [label="да"]; accept -> reject [label="нет"]; reject -> end;
+hp -> dead; dead -> die [label="да"]; dead -> inv [label="нет"];
+die -> context; context -> xp [label="да"]; context -> other [label="нет"];
+xp -> add [label="да"]; xp -> popup [label="нет"];
+add -> threshold; threshold -> level [label="да"]; level -> evo; evo -> threshold;
+threshold -> changed [label="нет"]; changed -> popup; popup -> other;
+other -> success; inv -> success; success -> end;
+}
