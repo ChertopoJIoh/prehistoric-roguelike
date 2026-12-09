@@ -1,58 +1,52 @@
 # Health
 
-**Путь:** [Assets/Scripts/Core/Health.cs](https://github.com/ChertopoJIoh/prehistoric-roguelike/blob/f2b34c5508bd7b869c536d91b183dd22e7628064/Assets/Scripts/Core/Health.cs).
-**Пространство имён:** `PrehistoricRoguelike.Core`. Класс наследует MonoBehaviour.
+Файл: [Assets/Scripts/Core/Health.cs](https://github.com/ChertopoJIoh/prehistoric-roguelike/blob/main/Assets/Scripts/Core/Health.cs)  
+Namespace: `PrehistoricRoguelike.Core`
 
-## Назначение
+Health — компонент, который отвечает за здоровье, урон, лечение и смерть. Его используют и игрок, и враги. Он также хранит состояние неуязвимости. В `Awake` текущее здоровье становится равным максимальному, а в `Update` обновляется таймер неуязвимости.
 
-Единая модель здоровья героя и противников. Хранит текущее и максимальное HP, состояние смерти, таймер и счётчик блокировок неуязвимости. В Awake устанавливается Current = Max. Update уменьшает таймер на Time.deltaTime. Используется атаками, ловушками, грибами, наградой за убийство и логикой открытия комнат.
+## Методы
 
-## Публичный API
-
-| Метод | Параметры | Возврат и эффект |
+| Метод | Параметры | Что делает |
 |---|---|---|
-| SetMax(int value, bool fill) | value — новый максимум; fill — заполнить HP | void; Max не ниже 1, Current заполняется или ограничивается новым Max; Changed |
-| TakeDamage(int amount) | amount — величина урона | bool: false при смерти, неположительном уроне или неуязвимости; true при применении; HP не ниже 0, Damaged и Changed, затем Died при нуле или таймер защиты |
-| Heal(int amount) | amount — величина лечения | void; игнорирует мёртвого и amount ≤ 0; иначе HP не выше Max, Changed |
-| Kill() | — | void; смерть без учёта защиты, Changed и Died, повторный вызов для мёртвого ничего не делает |
-| Revive() | — | void; IsDead = false, обнуляет таймер, Current = Max, Changed |
-| PushInvulnerable() | — | void; увеличивает число активных блокировок |
-| PopInvulnerable() | — | void; уменьшает число блокировок, не опуская ниже нуля |
-| GrantInvulnerability(float seconds) | seconds — длительность в секундах | void; увеличивает таймер до max(текущий, seconds), не укорачивает защиту |
+| `void SetMax(int value, bool fill)` | Новое максимальное HP, нужно ли заполнить здоровье | Меняет максимум (не меньше 1). При fill = true восстанавливает всё здоровье. Иначе ограничивает текущее HP новым максимумом. |
+| `bool TakeDamage(int amount)` | Количество урона | Снимает HP, возвращает true, если урон прошёл. Возвращает false, если цель мертва, неуязвима или amount <= 0. |
+| `void Heal(int amount)` | Количество HP | Лечит живую цель, не превышая максимальное HP. При amount <= 0 ничего не делает. |
+| `void Kill()` | — | Мгновенно убивает объект даже при неуязвимости. Если он уже мёртв, ничего не происходит. |
+| `void Revive()` | — | Возвращает объект к жизни с полным HP и сбрасывает таймер неуязвимости. |
+| `void PushInvulnerable()` | — | Включает неуязвимость через счётчик блокировок. |
+| `void PopInvulnerable()` | — | Уменьшает счётчик блокировок на 1, но не ниже нуля. |
+| `void GrantInvulnerability(float seconds)` | Время защиты в секундах | Даёт неуязвимость на заданное время, не сокращая текущий таймер. |
 
-Свойства: Max, Current, IsDead, IsInvulnerable (только чтение); HurtInvulnerability (чтение/запись). События: Damaged(int amount), Changed(int current, int max), Died().
+## Свойства и события
 
-## Условия и особенности
+- `Max`, `Current` — максимальное и текущее HP.
+- `IsDead` — объект мёртв или нет.
+- `IsInvulnerable` — включена ли сейчас защита.
+- `HurtInvulnerability` — время неуязвимости после получения урона.
 
-- Компонент должен быть создан на GameObject и инициализирован Unity.
-- Неположительный урон и урон по защищённой цели не проходят; вызывающей системе следует проверять bool.
-- Damaged передаёт запрошенный amount, не фактическую потерю HP при избыточном уроне.
-- TakeDamage вызывает Changed перед Die, а Died — после изменения IsDead.
-- SetMax не снимает состояние смерти; для возрождения нужен Revive.
-- Revive сбрасывает временный таймер, но не сбрасывает счётчик блокировок. Push/Pop следует вызывать сбалансированно.
-- События синхронные; обработчики должны быть корректными, а подписки необходимо снимать при уничтожении объекта.
+Событие `Damaged(int amount)` срабатывает при получении урона, причём amount — переданное значение урона, а не количество реально снятых HP. `Changed(int current, int max)` вызывается при обновлении здоровья. `Died()` вызывается при смерти, после установки IsDead = true.
 
-## Пример: атака по цели
+## На что обратить внимание
+
+- Перед использованием компонент должен быть добавлен на GameObject.
+- `SetMax` не воскрешает мёртвого персонажа, для этого нужен `Revive`.
+- После `PushInvulnerable` нужно вызвать `PopInvulnerable`, иначе защита останется включённой. `Revive` не сбрасывает этот счётчик.
+- При подписке на события нужно не забывать отписываться при уничтожении объекта.
+
+## Пример
+
+При попадании по врагу достаточно получить его компонент Health и вызвать TakeDamage:
 
 ```csharp
-using PrehistoricRoguelike.Core;
-
-public static class HitExample
+if (target != null && target.TakeDamage(damage))
 {
-    public static bool TryHit(Health target, int damage)
-    {
-        if (target == null)
-            return false;
-        // Эффекты попадания выполняются только при принятом уроне.
-        return target.TakeDamage(damage);
-    }
+    // Урон прошёл, можно показать эффект попадания.
 }
 ```
 
-Аналогичная проверка используется в PlayerWeapon.ApplyHits вместе с TerrainSight.CanReach. Событие Died может слушать XpReward, не вмешиваясь в расчёт урона.
+Здесь target — Health противника, а damage — рассчитанный урон. Примерно так работает PlayerWeapon.ApplyHits. Награда за убийство начисляется отдельно: XpReward подписывается на событие Died.
 
-## Документирующие комментарии
+Описание класса и методов также есть в XML-комментариях в [Health.cs](https://github.com/ChertopoJIoh/prehistoric-roguelike/blob/main/Assets/Scripts/Core/Health.cs).
 
-В существующем исходнике класс и все восемь публичных методов имеют C# XML-комментарии `/// <summary>…</summary>`. Например: у TakeDamage указано, что true означает прошедший урон; у GrantInvulnerability — что уже действующая защита не сокращается. Требование уже выполнено, изменения исходника не нужны.
-
-[Обзор](01-architecture.md) · [UML](05-uml.md)
+[Структура проекта](01-architecture.md) | [UML](05-uml.md)

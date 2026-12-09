@@ -1,65 +1,48 @@
-# UML-диаграммы и сценарий для защиты
+# UML-диаграммы
 
-Диаграммы отражают исходники на 09.12.2026. В классах показаны существенные для подсистемы поля и операции, не все служебные члены. Связи: сплошная стрелка — ассоциация/ссылка, пунктирная — зависимость, ромб — композиция, пунктир с треугольником — реализация интерфейса. Видимость: + public, − private, ~ internal. События представлены как именованные члены.
+## 1. Диаграмма классов боевой системы
 
-## 1. Диаграмма классов — бой и здоровье
+![Боевая система](diagrams/01-combat.svg)
 
+[Открыть в полном размере](diagrams/01-combat.svg) | [Исходник](diagrams/01-combat.mmd)
 
-![Диаграмма классов — бой и здоровье](diagrams/01-combat.svg)
+PlayerController отвечает за управление персонажем, а PlayerWeapon — за его атаки. Данные оружия хранятся в WeaponData. Урон рассчитывается через DamageCalculator, после чего передаётся в Health противника. EnemyAgent также использует Health для обычных атак по игроку.
 
-[SVG в полном размере](diagrams/01-combat.svg)
+## 2. Диаграмма классов системы прокачки
 
-[Редактируемый исходник](diagrams/01-combat.mmd).
+![Система прокачки](diagrams/02-progression.svg)
 
-PlayerWeapon хранит ссылку на контроллер, читает WeaponData и источник атрибутов, вызывает DamageCalculator, проверяет TerrainSight и вызывает Health.TakeDamage. Health отделяет принятие урона от расчёта. EnemyAgent использует Health для собственного состояния и нанесения урона герою.
+[Открыть в полном размере](diagrams/02-progression.svg) | [Исходник](diagrams/02-progression.mmd)
 
-## 2. Диаграмма классов — прогрессия и эволюция
-
-
-![Диаграмма классов — прогрессия и эволюция](diagrams/02-progression.svg)
-
-[SVG в полном размере](diagrams/02-progression.svg)
-
-[Редактируемый исходник](diagrams/02-progression.mmd).
-
-PlayerAttributes владеет одной моделью LevelProgression. Оба реализуют IAttributeSource. XpReward подписывается на Died, получает доступ к PlayerAttributes через GameBootstrap. PlayerEvolution реагирует на каждое событие LeveledUp; новый облик выбирается из доступных EvolutionStage.
+В LevelProgression хранится уровень игрока, опыт и атрибуты. PlayerAttributes использует этот класс и связывает его с остальными компонентами игрока. При смерти врага XpReward начисляет опыт. PlayerEvolution подписывается на повышение уровня и при необходимости меняет облик персонажа.
 
 ## 3. Диаграмма последовательности
 
-**Сценарий:** герой обычной ближней атакой поражает одного врага; при смертельном попадании получает XP и при достижении порога повышает уровень. Рассматривается одна цель из цикла ApplyHits, без дальнобойной ветки; предусловие — активный забег, ближнее оружие экипировано. Синхронный порядок событий внутри Health и модели XP сохранён.
+Сценарий: игрок атакует врага ближним оружием, убивает его, получает опыт и, если опыта достаточно, повышает свой уровень. На диаграмме показано попадание по одному врагу.
 
+![Последовательность атаки и получения опыта](diagrams/03-sequence.svg)
 
-![Диаграмма последовательности](diagrams/03-sequence.svg)
+[Открыть в полном размере](diagrams/03-sequence.svg) | [Исходник](diagrams/03-sequence.mmd)
 
-[SVG в полном размере](diagrams/03-sequence.svg)
+## 4. Диаграмма активности
 
-[Редактируемый исходник](diagrams/03-sequence.mmd).
+Тот же сценарий, но здесь показаны условия, при которых атака или начисление опыта могут не произойти, например если враг неуязвим или игрок уже мёртв.
 
-## 4. Диаграмма активности того же сценария
+![Активность атаки и получения опыта](diagrams/04-activity.svg)
 
-Начальный/конечный узлы, действия и ромбы условий. Ветвь «не достигнут кадр» означает отмену атаки, а не ожидание следующего Update; активность рассматривает конкретную цель. Для нескольких коллайдеров ApplyHits повторяет проверку, не допуская двойного попадания по одному Health.
+[Открыть в полном размере](diagrams/04-activity.svg) | [Исходник](diagrams/04-activity.mmd)
 
+## Где этот сценарий находится в коде
 
-![Диаграмма активности](diagrams/04-activity.svg)
+1. [PlayerController.cs](https://github.com/ChertopoJIoh/prehistoric-roguelike/blob/main/Assets/Scripts/Player/PlayerController.cs) — при нажатии ЛКМ вызывается событие AttackRequested.
+2. [PlayerWeapon.cs](https://github.com/ChertopoJIoh/prehistoric-roguelike/blob/main/Assets/Scripts/Weapons/PlayerWeapon.cs) — TryAttack проверяет, можно ли атаковать. На кадре удара вызывается PerformBasicAttack, который для ближнего оружия ищет цели и через ApplyHits передаёт урон в Health. Дублирующиеся цели и цели за препятствиями пропускаются.
+3. [Health.cs](https://github.com/ChertopoJIoh/prehistoric-roguelike/blob/main/Assets/Scripts/Core/Health.cs) — TakeDamage проверяет возможность получить урон, снимает HP и вызывает события Damaged и Changed. Если HP стало равно 0, вызывается Died.
+4. [EnemyAgent.cs](https://github.com/ChertopoJIoh/prehistoric-roguelike/blob/main/Assets/Scripts/Enemies/EnemyAgent.cs) и [XpReward.cs](https://github.com/ChertopoJIoh/prehistoric-roguelike/blob/main/Assets/Scripts/Enemies/XpReward.cs) — при создании врага награда привязывается к Died. После смерти врага Grant вызывает AddXp.
+5. [PlayerAttributes.cs](https://github.com/ChertopoJIoh/prehistoric-roguelike/blob/main/Assets/Scripts/Player/PlayerAttributes.cs) и [LevelProgression.cs](https://github.com/ChertopoJIoh/prehistoric-roguelike/blob/main/Assets/Scripts/Player/LevelProgression.cs) — добавляют опыт, обновляют уровень и выдают очки прокачки.
+6. [PlayerEvolution.cs](https://github.com/ChertopoJIoh/prehistoric-roguelike/blob/main/Assets/Scripts/Player/PlayerEvolution.cs) — обрабатывает LeveledUp. На уровнях 3 и 6 персонаж меняет стадию эволюции.
 
-[SVG в полном размере](diagrams/04-activity.svg)
+## Использование общих классов
 
-[Редактируемый исходник](diagrams/04-activity.mmd).
+Например, при добавлении новой ловушки не нужно отдельно писать логику урона и смерти. Достаточно получить Health игрока и вызвать TakeDamage. По возвращаемому значению можно понять, прошёл ли урон. Если здоровье упадёт до нуля, Health сам вызовет событие Died.
 
-## Как показать сценарий при сдаче
-
-1. [PlayerController.cs](https://github.com/ChertopoJIoh/prehistoric-roguelike/blob/main/Assets/Scripts/Player/PlayerController.cs): ввод приводит к AttackRequested.
-2. [PlayerWeapon.cs](https://github.com/ChertopoJIoh/prehistoric-roguelike/blob/main/Assets/Scripts/Weapons/PlayerWeapon.cs): TryAttack проверяет доступность; BeginAttackMotion запускает анимацию; на кадре удара PerformBasicAttack вызывает ветвь ближнего HitArea/ApplyHits. ApplyHits исключает себя и дубликаты, проверяет TerrainSight.CanReach и TakeDamage.
-3. [Health.cs](https://github.com/ChertopoJIoh/prehistoric-roguelike/blob/main/Assets/Scripts/Core/Health.cs): TakeDamage возвращает false при непринятом уроне; иначе снижает HP и вызывает Damaged, Changed, при нуле — Die и Died.
-4. [EnemyAgent.cs](https://github.com/ChertopoJIoh/prehistoric-roguelike/blob/main/Assets/Scripts/Enemies/EnemyAgent.cs): при создании противника XpReward.Init подписывается на Health.Died.
-5. [XpReward.cs](https://github.com/ChertopoJIoh/prehistoric-roguelike/blob/main/Assets/Scripts/Enemies/XpReward.cs): Grant проверяет доступ к герою, вызывает AddXp и показывает всплывающий XP.
-6. [PlayerAttributes.cs](https://github.com/ChertopoJIoh/prehistoric-roguelike/blob/main/Assets/Scripts/Player/PlayerAttributes.cs) и [LevelProgression.cs](https://github.com/ChertopoJIoh/prehistoric-roguelike/blob/main/Assets/Scripts/Player/LevelProgression.cs): входные проверки, цикл порогов, начисление очков, события.
-7. [PlayerEvolution.cs](https://github.com/ChertopoJIoh/prehistoric-roguelike/blob/main/Assets/Scripts/Player/PlayerEvolution.cs): реакция на LeveledUp; стадии визуально соответствуют уровням 1, 3, 6.
-
-**Пример переиспользования:** если участник делает новую ловушку, ему не нужно самостоятельно менять HP и реализовывать смерть. Он получает Health цели и вызывает TakeDamage, учитывая результат bool (см. [страницу класса](02-health.md)). Если true — можно запустить эффект попадания; если false — эффект принятого урона не нужен. Слушатели Died получают событие при смерти автоматически.
-
-Диаграммы сверены текстово с C#; запуск Unity не производился.
-
-Редактируемые исходники Mermaid (.mmd) доступны под каждой диаграммой. Для SVG также сохранены [скрипт построения](diagrams/render.py) и исходники Graphviz (.dot).
-
-[Обзор](01-architecture.md) · [Оглавление](../README.md)
+[Описание Health](02-health.md) | [Структура проекта](01-architecture.md) | [Оглавление](../README.md)
