@@ -1,0 +1,50 @@
+sequenceDiagram
+actor P as Игрок
+participant C as PlayerController
+participant W as PlayerWeapon
+participant H as Health (враг)
+participant R as XpReward
+participant A as PlayerAttributes
+participant L as LevelProgression
+participant E as PlayerEvolution
+P->>C: ЛКМ
+C->>W: AttackRequested → TryAttack()
+alt Атака разрешена, ближнее оружие
+  W->>W: BeginAttackMotion()
+  Note over W: На кадре удара, если не прервано
+  W->>W: PerformBasicAttack() → ApplyHits()
+  Note over W: Допустимая цель, TerrainSight.CanReach
+  W->>H: TakeDamage(damage)
+  alt Урон не принят
+    H-->>W: false
+  else Урон принят
+    H->>H: Current = max(0, Current - amount)
+    H->>H: Damaged, Changed
+    alt Current == 0
+      H->>H: Die(): IsDead = true
+      H->>R: Died → Grant()
+      alt GameBootstrap и PlayerAttributes существуют
+        R->>A: AddXp(amount)
+        alt Герой жив, amount > 0
+          A->>L: AddXp(amount)
+          loop XP достиг порога очередного уровня
+            L->>L: Level++, UnspentPoints++, обновить XP
+            L->>A: LeveledUp(level)
+            A->>E: LeveledUp → OnLeveledUp(level)
+            E->>E: UpdateStage(level), звук/эффект
+          end
+          L-->>A: Остаток XP сохранён
+          A->>A: Changed
+        end
+        R->>R: DamagePopups.Spawn(+XP)
+      end
+      Note over H,R: Другие подписчики Died: враг, комната и др.
+    else Цель жива
+      H->>H: Неуязвимость после урона, если задана
+    end
+    H-->>W: true
+    W->>W: Эффекты попадания
+  end
+else Атака не разрешена
+  Note over C,W: TryAttack возвращает управление
+end

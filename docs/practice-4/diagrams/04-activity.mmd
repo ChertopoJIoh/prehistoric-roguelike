@@ -1,0 +1,31 @@
+flowchart TD
+    Start((●)) --> Click[Игрок нажимает ЛКМ]
+    Click --> Ready{Атака разрешена?}
+    Ready -- Нет --> End((◎))
+    Ready -- Да --> Motion[Начать анимацию атаки]
+    Motion --> Strike{Кадр удара достигнут без прерывания?}
+    Strike -- Нет / отменена --> End
+    Strike -- Да --> Target{Допустимая цель в области и достижима?}
+    Target -- Нет --> End
+    Target -- Да --> Accept{Цель жива, урон положительный, нет защиты?}
+    Accept -- Нет --> False[Вернуть false / пропустить цель]
+    False --> End
+    Accept -- Да --> HP[Уменьшить HP; Damaged и Changed]
+    HP --> Dead{HP = 0?}
+    Dead -- Нет --> Inv[При необходимости включить таймер защиты]
+    Dead -- Да --> Die[IsDead = true; событие Died]
+    Die --> Context{GameBootstrap и PlayerAttributes существуют?}
+    Context -- Нет --> Other[Продолжить обработку Died]
+    Context -- Да --> XP{Герой жив и награда больше нуля?}
+    XP -- Нет --> Popup[Показать +XP]
+    XP -- Да --> Add[Добавить XP к остатку]
+    Add --> Threshold{Достигнут порог XP?}
+    Threshold -- Да --> Level[Вычесть порог; уровень +1; очко +1]
+    Level --> Evolve[LeveledUp: обновить стадию и эффект]
+    Evolve --> Threshold
+    Threshold -- Нет --> Changed[Сохранить остаток XP; Changed]
+    Changed --> Popup
+    Popup --> Other
+    Other --> True[Вернуть true; эффекты попадания]
+    Inv --> True
+    True --> End

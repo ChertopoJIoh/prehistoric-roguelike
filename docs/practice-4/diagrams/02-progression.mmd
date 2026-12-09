@@ -1,0 +1,68 @@
+classDiagram
+direction TB
+class IAttributeSource {
+  <<interface>>
+  +Get(AttributeType type) int
+}
+class PlayerAttributes {
+  +int Level
+  +int Xp
+  +int UnspentPoints
+  +float AttackSpeedMultiplier
+  +float AbilityCooldownMultiplier
+  +AddXp(int amount)
+  +Get(AttributeType type) int
+  +TrySpendPoint(AttributeType type) bool
+  ~TrySpendUpgradePoint() bool
+  +event LeveledUp
+  +event Changed
+}
+class LevelProgression {
+  -int strength
+  -int agility
+  -int intelligence
+  +int Level
+  +int Xp
+  +int UnspentPoints
+  +int XpToNextLevel
+  +XpForLevel(int level) int$
+  +AddXp(int amount)
+  +Get(AttributeType type) int
+  +TrySpendPoint(AttributeType type) bool
+  +TrySpendUpgradePoint() bool
+  +event LeveledUp
+}
+class PlayerEvolution {
+  ~EvolutionStage Current
+  ~int StageIndex
+  ~Init(PlayerAttributes stats, SpriteRenderer renderer)
+  -OnLeveledUp(int level)
+  -UpdateStage(int level)
+}
+class EvolutionStage {
+  +int requiredLevel
+}
+class XpReward {
+  -int amount
+  +Init(Health target, int xp)
+  -Grant()
+}
+class Health {
+  +bool IsDead
+  +SetMax(int value, bool fill)
+  +Heal(int amount)
+  +event Died
+}
+class GameBootstrap {
+  +PlayerAttributes PlayerAttributes
+}
+IAttributeSource <|.. PlayerAttributes
+IAttributeSource <|.. LevelProgression
+PlayerAttributes *-- "1" LevelProgression : owns
+PlayerAttributes --> Health : derived stats
+PlayerEvolution --> PlayerAttributes : subscribes
+PlayerEvolution --> "0..*" EvolutionStage : reads
+XpReward --> Health : subscribes
+XpReward ..> GameBootstrap : Instance
+GameBootstrap --> PlayerAttributes : holds
+XpReward ..> PlayerAttributes : AddXp

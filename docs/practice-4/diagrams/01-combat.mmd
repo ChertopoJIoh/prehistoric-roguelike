@@ -1,0 +1,61 @@
+classDiagram
+direction TB
+class PlayerController {
+  +Health Health
+  +bool IsRolling
+  +event AttackRequested
+  +event AbilityRequested
+}
+class PlayerWeapon {
+  +WeaponData Current
+  +int CurrentDamage
+  +Equip(WeaponData weapon)
+  ~DamageFor(WeaponData weapon) int
+  -TryAttack()
+  -PerformBasicAttack()
+  -ApplyHits()
+}
+class WeaponData {
+  +float baseDamage
+  +AttributeType primaryAttribute
+  +float primaryScaling
+  +bool hasSecondaryAttribute
+  +AttributeType secondaryAttribute
+  +float secondaryScaling
+  +float attackProjectileSpeed
+}
+class DamageCalculator {
+  <<static>>
+  +Compute(baseDamage, primaryScaling, primaryValue, secondaryScaling, secondaryValue) int$
+  +Compute(WeaponData weapon, IAttributeSource attributes, float damageMultiplier) int$
+}
+class IAttributeSource {
+  <<interface>>
+  +Get(AttributeType type) int
+}
+class Health {
+  -int maxHealth
+  -int invulnerableLocks
+  -float invulnerableTimer
+  +int Current
+  +bool IsDead
+  +bool IsInvulnerable
+  +TakeDamage(int amount) bool
+  +Heal(int amount)
+  +Kill()
+  +Revive()
+  +event Died
+}
+class EnemyAgent
+class TerrainSight {
+  +CanReach()
+}
+PlayerWeapon --> PlayerController : references / subscribes
+PlayerWeapon --> WeaponData : equips
+PlayerWeapon ..> DamageCalculator : computes
+PlayerWeapon ..> Health : applies hit
+PlayerWeapon --> TerrainSight : checks reach
+DamageCalculator ..> WeaponData : reads
+DamageCalculator ..> IAttributeSource : reads
+PlayerController --> Health : controls
+EnemyAgent --> Health : own and target
